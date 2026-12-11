@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Lilley</title>
+<meta name="claude:search" content="A personal academic website for an economist, listing research papers with coauthors, outlets and summaries, editorials, and a CV. Warm paper-toned page with a tall condensed serif name, a small headshot, an animated fine-line band that replays ten years of the Australian government bond yield curve as you scroll, and quiet monospace labels. An academic homepage or research portfolio.">
+<meta name="description" content="Andrew Lilley: economist working on interest rates, monetary policy and international finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet academic homepage; the content leads, the design stays out of the way
+   IDEA   a well-set research portfolio page, in the spirit of a printed working-paper series
+   PICTURE fine horizontal lines parting and rippling in rings around ten years of the Australian yield curve (AOFM fitted zero-coupon yields), scrubbed by scroll
+   COLOUR warm paper ground, near-black ink, muted grey-brown secondary, one brick accent for outlets
+   TYPE   Instrument Serif (display), Newsreader (text), IBM Plex Mono (small labels)
+   LAYOUT header: name, role and links left, headshot right; then one 760px reading column of sections */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1ece2,#16140f);
+--ink:light-dark(#1b1a17,#ece6da);
+--soft:light-dark(#5f5a50,#aaa294);
+--faint:light-dark(#8d8678,#7d766a);
+--rule:light-dark(#d6cfc1,#36322a);
+--acc:light-dark(#a6452b,#e08a6c);
+--line:light-dark(#b9ae9a,#4a443a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em}
+/* header */
+header{padding:clamp(40px,7vw,88px) 0 clamp(8px,2vw,20px)}
+.figband{position:relative;height:clamp(120px,17vw,190px);margin:clamp(20px,3vw,32px) 0 34px}
+.curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.curve path{fill:none;stroke:var(--line);stroke-width:1.05;vector-effect:non-scaling-stroke}
+.curve path.k{stroke:var(--acc);stroke-width:1.2;opacity:.8}
+.curve text{font:10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;fill:var(--faint);opacity:.5}
+.curvelab{position:absolute;right:max(5vw,18px);top:calc(100% + 6px);opacity:.5;margin:0;color:var(--soft);font-size:11.5px;text-align:right;line-height:1.5;pointer-events:none}
+.curvelab b{font-weight:500;color:var(--ink)}
+.head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:end}
+h1{font:400 clamp(52px,9vw,96px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin:0}
+h1 em{font-style:italic}
+.role{margin:18px 0 0;color:var(--soft);text-transform:uppercase}
+.social{display:flex;gap:8px;margin:14px 0 0}
+.social a{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--rule);border-radius:50%;color:var(--soft);transition:color .15s,border-color .15s}
+.social a:hover,.social a:focus-visible{color:var(--ink);border-color:var(--ink)}
+.social svg{width:14px;height:14px;fill:currentColor}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none}
+.links a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;text-transform:uppercase}
+.links a:hover,.links a:focus-visible{border-color:var(--ink)}
+.photo{width:clamp(150px,24vw,240px);aspect-ratio:1;object-fit:cover;filter:grayscale(.18) sepia(.15) saturate(.86) contrast(.95) brightness(1.02);opacity:.94;border-radius:50%;-webkit-mask-image:radial-gradient(circle closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 88%,transparent 100%)}
+/* about */
+.about{font-size:19px;line-height:1.6;margin:0;padding-top:24px}
+.about p{margin:0 0 .8em;max-width:66ch}
+/* sections */
+section{padding:clamp(36px,5vw,60px) 0 0}
+h2{font:400 clamp(40px,6vw,56px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
+.group{display:flex;align-items:center;gap:14px;color:var(--faint);margin:26px 0 6px}
+.group::after{content:"";flex:1;height:1px;background:var(--rule)}
+ol.items{list-style:none;margin:0;padding:0}
+.item{padding:18px 0 20px}
+.item+.item{border-top:1px dashed var(--rule)}
+.meta{color:var(--faint);text-transform:uppercase;display:flex;flex-wrap:wrap;gap:0 10px}
+.meta .v{color:var(--acc)}
+.item h3{font:400 22px/1.3 "Newsreader",Georgia,serif;margin:6px 0 4px;text-wrap:balance}
+.item h3 a{text-decoration:none}
+.item h3 a:hover,.item h3 a:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.auth{font-style:italic;color:var(--soft);margin:0}
+.auth b{font-weight:400;color:var(--ink)}
+.pub{color:var(--soft);margin:2px 0 0;font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;align-items:center}
+.acts a,.acts summary{text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rule);padding:2px 0;cursor:pointer;color:var(--ink)}
+.acts a:hover,.acts summary:hover,.acts a:focus-visible,.acts summary:focus-visible{border-color:var(--ink)}
+details{display:contents}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";color:var(--faint)}
+details[open] summary::after{content:" \2212"}
+.abs{flex-basis:100%;margin:10px 0 0;color:var(--soft);font-size:16px;max-width:66ch}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* cv */
+.cv{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 28px}
+.cv h4{grid-column:1/-1;font:400 26px/1.1 "Instrument Serif",Georgia,serif;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+.cv h4:first-child{margin-top:0}
+.cv .when{color:var(--faint);padding-top:5px;white-space:nowrap}
+.cv .what{margin:0 0 12px}
+.cv .what span{color:var(--soft)}
+.note{color:var(--faint);font-size:15px;font-style:italic;margin:14px 0 0}
+footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:600px){
+.head{grid-template-columns:minmax(0,1fr)}
+.photo{order:-1;width:150px}
+.cv{grid-template-columns:minmax(0,1fr)}
+.cv .when{padding-top:0}
+.about{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Andrew Lilley</h1>
+        <p class="role mono">Economist &middot; Interest rate strategist</p>
+        <p class="social" id="social"></p>
+        <ul class="links mono">
+          <li><a href="#research">Research</a></li>
+          <li><a href="#editorials">Editorials</a></li>
+          <li><a href="#cv">CV</a></li>
+        </ul>
+      </div>
+      <img class="photo" src="assets/headshot.jpg?v=3" alt="Portrait of Andrew Lilley" width="240" height="240">
+    </div>
+  </div>
+  <div class="figband" aria-hidden="true"><svg class="curve" id="curve" preserveAspectRatio="none"></svg><p class="curvelab mono" id="curvelab"></p></div>
+  <div class="wrap">
+    <div class="about">
+      <p>I am an economist working on interest rates, monetary policy and international finance. I cover the Reserve Bank of Australia and the Reserve Bank of New Zealand as chief interest rate strategist at Barrenjoey in Sydney.</p>
+      <p>My research looks at the relation between interest and exchange rates, how global capital moves, how central banks can work below the zero lower bound, and altruism. I hold a PhD in Business Economics from Harvard University.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="research" aria-labelledby="h-research">
+    <h2 id="h-research">Research</h2>
+    <div id="papers"></div>
+  </section>
+
+  <section id="editorials" aria-labelledby="h-editorials">
+    <h2 id="h-editorials">Editorials</h2>
+    <div id="writings"></div>
+  </section>
+
+  <section id="cv" aria-labelledby="h-cv">
+    <h2 id="h-cv">Curriculum vitae</h2>
+    <div class="cv">
+      <h4>Positions</h4>
+      <div class="when mono">Current</div>
+      <p class="what">Chief interest rate strategist, Barrenjoey, Sydney <span>&middot; Australian and New Zealand rates, the RBA and the RBNZ</span></p>
+      <div class="when mono">Earlier</div>
+      <p class="what">Research Scientist, Facebook</p>
+      <div class="when mono">Earlier</div>
+      <p class="what">Research, NBER</p>
+      <div class="when mono">Earlier</div>
+      <p class="what">Teaching Fellow, Harvard Business School and Harvard University</p>
+      <div class="when mono">Earlier</div>
+      <p class="what">Interest rate strategist, UBS</p>
+      <div class="when mono">Earlier</div>
+      <p class="what">Chef of Cheeseburgers, McDonald&rsquo;s</p>
+
+      <h4>Education</h4>
+      <div class="when mono">2020</div>
+      <p class="what">PhD, Business Economics, Harvard University <span>&middot; International finance and macroeconomics</span></p>
+      <div class="when mono">2011</div>
+      <p class="what">Bachelor of Economics (Honours), University of Sydney</p>
+
+      <h4>Publications</h4>
+      <div class="when mono">2022</div>
+      <p class="what">&ldquo;Exchange Rate Reconnect&rdquo; (with Maggiori, Neiman and Schreger). <i>Review of Economics and Statistics</i> 104(4): 845&ndash;855.</p>
+      <div class="when mono">2020</div>
+      <p class="what">&ldquo;The Case for Implementing Effective Negative Interest Rate Policy&rdquo; (with Rogoff). In Cochrane and Taylor (eds.), <i>Strategies for Monetary Policy</i>, Hoover Institution Press.</p>
+      <div class="when mono">2014</div>
+      <p class="what">&ldquo;The Price of Warm Glow&rdquo; (with Slonim). <i>Journal of Public Economics</i> 114: 58&ndash;74.</p>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="mono">
+    <span>&copy; 2026 Andrew Lilley</span>
+    <span>Views are my own.</span>
+  </footer>
+</div>
+
+<script>
+{
+const PAPERS=[
+ {y:"2022",venue:"Journal article",date:"2022",
+  title:"Exchange Rate Reconnect",url:"https://doi.org/10.1162/rest_a_00978",
+  auth:["Andrew Lilley","Matteo Maggiori","Brent Neiman","Jesse Schreger"],
+  pub:"Review of Economics and Statistics, 104(4), 845–855",
+  sum:"Exchange rates have long been hard to tie to any economic fundamental, a puzzle known as exchange rate disconnect. We show that standard measures of global risk appetite, which had no link to currencies before 2007, have explained a large share of exchange rate movements since the global financial crisis. US purchases of foreign bonds moved closely with the same risk measures and with the dollar from 2007 to 2012. We argue this reflects the dollar’s growing international and safe-haven role.",
+  links:[["Journal","https://doi.org/10.1162/rest_a_00978"],["NBER","https://www.nber.org/papers/w26046"],["CEPR","https://ideas.repec.org/p/cpr/ceprdp/13869.html"],["VoxEU column","https://cepr.org/voxeu/columns/exchange-rate-reconnect"]]},
+ {y:"2020",venue:"Book chapter",date:"2020",
+  title:"The Case for Implementing Effective Negative Interest Rate Policy",url:"https://www.hoover.org/sites/default/files/lilley_rogoff_hoover_monetary_conference.pdf",
+  auth:["Andrew Lilley","Kenneth Rogoff"],
+  pub:"In John Cochrane and John Taylor (eds.), Strategies for Monetary Policy, Hoover Institution Press",
+  sum:"Central banks keep running into the effective lower bound on interest rates. We argue that they should prepare, step by step, the legal and operational changes that would allow deeply negative policy rates while shielding small depositors, as a lasting answer to the lower bound.",
+  links:[["PDF","https://www.hoover.org/sites/default/files/lilley_rogoff_hoover_monetary_conference.pdf"],["SSRN","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3427388"]]},
+ {y:"2020",venue:"Working paper",date:"May 2020",
+  title:"Public Health Interventions and Economic Growth: Revisiting the Spanish Flu Evidence",url:"https://almlgr.github.io/",
+  auth:["Andrew Lilley","Matthew Lilley","Gianluca Rinaldi"],
+  pub:"",
+  sum:"An influential study used data on 43 US cities to argue that non-pharmaceutical interventions during the 1918 flu softened its economic damage. We show the result reflects city population growth from 1910 to 1917, before the pandemic. Once these earlier trends are accounted for, the estimated effect of the interventions on growth is a noisy zero.",
+  links:[["SSRN","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3590008"],["Paper, reply and replication files","https://almlgr.github.io/"]]},
+ {y:"2020",venue:"Revise and resubmit, Journal of Financial Economics",date:"2020",
+  title:"Currency Risk and Central Banks",url:"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3262313",
+  auth:["Andrew Lilley","Gianluca Rinaldi"],
+  pub:"",
+  sum:"Currency carry trades earned about 4% a year both before and after the 2008 crisis, but their returns only began to move with equities after it. We build a simple model in which central banks move interest rate spreads to offset shifts in currency risk. Before the crisis this policy response muted the link between currencies and equities. After it, the zero lower bound and other macro concerns held central banks back, and the correlation rose. Changes in spreads and in exchange rates' equity betas fit this account.",
+  links:[["SSRN","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3262313"]]},
+ {y:"2014",venue:"Journal article",date:"2014",
+  title:"The Price of Warm Glow",url:"https://doi.org/10.1016/j.jpubeco.2013.12.004",
+  auth:["Andrew Lilley","Robert Slonim"],
+  pub:"Journal of Public Economics, 114, 58–74",
+  sum:"People often give their time to charity even when giving money would do more good. We model donors who care both about what the charity achieves and about the warm glow of giving, where the warm glow can differ between time and money. In a lab experiment that varies the cost and value of each kind of gift, framing the choice around what the charity gains makes giving more efficient and makes time and money closer substitutes, while framing it around the donor's own contribution makes giving less efficient but raises the total given.",
+  links:[["Journal","https://doi.org/10.1016/j.jpubeco.2013.12.004"],["PDF","https://scholar.harvard.edu/files/andrewlilley/files/priceofwarmglow.pdf"]]}
+];
+const WRITING=[
+ {y:"2020",venue:"VoxEU column",date:"2020",
+  title:"Negative interest rate policy in the post COVID-19 world",url:"https://cepr.org/voxeu/columns/negative-interest-rate-policy-post-covid-19-world",
+  auth:["Andrew Lilley","Kenneth Rogoff"],
+  pub:"CEPR VoxEU",
+  sum:"Markets expect rates to stay low, and possibly negative, for years, while quantitative easing is seen as unable to lift inflation to target. Central banks should get ready to use negative rates, which needs government help to stop large-scale cash hoarding.",
+  links:[["Column","https://cepr.org/voxeu/columns/negative-interest-rate-policy-post-covid-19-world"]]},
+ {y:"2019",venue:"VoxEU column",date:"2019",
+  title:"Exchange rate reconnect",url:"https://cepr.org/voxeu/columns/exchange-rate-reconnect",
+  auth:["Andrew Lilley","Matteo Maggiori","Brent Neiman","Jesse Schreger"],
+  pub:"CEPR VoxEU",
+  sum:"For decades exchange rates have been hard to link to any fundamental. Since the global financial crisis the US dollar has moved closely with global risk appetite and with US purchases of foreign bonds, measures that explained almost none of its movement before 2007. The column asks whether this reconnect is a passing feature of the post-crisis years or a lasting break.",
+  links:[["Column","https://cepr.org/voxeu/columns/exchange-rate-reconnect"]]}
+];
+/* external links under the role line; leave a url empty to hide that button */
+const SOCIAL=[
+ ["Google Scholar","https://scholar.google.com/citations?user=wW4hmJQAAAAJ",'<path d="M12 3 1 9.5l11 6.5 9-5.3V17h2V9.5zM5 13.2v3.6C6.7 18.8 9.2 20 12 20s5.3-1.2 7-3.2v-3.6l-7 4.1z"/>'],
+ ["X (Twitter)","https://x.com/andrewlilley_au",'<path d="M3 3h4.6l4.2 5.9L17 3h3l-6.8 7.7L21 21h-4.6l-4.6-6.4L6.2 21H3.2l7.2-8.2z"/>'],
+ ["LinkedIn","https://www.linkedin.com/in/andrew-lilley-bb498962/",'<path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1zM9.8 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.3 2.4 4.3 5.5V20h-3.6v-5.1c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.8z"/>'],
+ ["GitHub","https://github.com/andrewlilley",'<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>'],
+ ["Email","",'<path d="M3 5h18v14H3zm2 2v.4l7 4.6 7-4.6V7zm14 2.8-7 4.6-7-4.6V17h14z"/>']
+];
+document.getElementById("social").innerHTML=SOCIAL.filter(x=>x[1]).map(([l,u,d])=>`<a href="${u}" aria-label="${l}" title="${l}"${u.startsWith("mailto:")?"":' rel="me noopener"'}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></a>`).join("");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const authors=a=>{const n=a.map(x=>x==="Andrew Lilley"?"<b>Andrew Lilley</b>":esc(x));return n.length<3?n.join(" and "):n.slice(0,-1).join(", ")+", and "+n[n.length-1]};
+const item=(p,i,k)=>`<li class="item">
+ <div class="meta mono"><span class="v">${esc(p.venue)}</span><span>&middot;</span><span>${esc(p.date)}</span></div>
+ <h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3>
+ <p class="auth">${authors(p.auth)}</p>
+ ${p.pub?`<p class="pub">${esc(p.pub)}</p>`:""}
+ <div class="acts mono">
+  ${p.sum?`<details id="${k}-${i}"><summary>Summary</summary><p class="abs">${esc(p.sum)}</p></details>`:""}
+  ${p.links.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join("")}
+ </div></li>`;
+const render=(list,el,k)=>{
+ const years=[...new Set(list.map(p=>p.y))];
+ document.getElementById(el).innerHTML=years.map(y=>`<div class="group mono">${esc(y)}</div><ol class="items">${list.map((p,i)=>p.y===y?item(p,i,k):"").join("")}</ol>`).join("");
+};
+render(PAPERS,"papers","p");
+render(WRITING,"writings","w");
+
+/* Australian yield curve, monthly, Nov 2016 to Oct 2026.
+   Source: AOFM term premium estimates (OLS decomposition), model-fitted zero-coupon
+   Treasury Bond yields FY1..FY10 in basis points, last business day of each month,
+   then the 10-year term premium (TP10). Refresh from aofm.gov.au/statistics/historical-data/term-premium-estimates */
+const YC="201611:148,169,190,208,222,235,246,257,266,274|-34;201612:154,178,199,215,229,240,251,261,271,279|-32;201701:148,169,189,206,220,232,244,255,265,275|-34;201702:150,172,193,211,225,238,248,258,267,275|-34;201703:150,170,190,208,224,237,248,257,265,272|-36;201704:146,161,180,197,212,225,236,246,254,261|-41;201705:143,151,164,179,193,206,217,227,235,242|-52;201706:153,173,193,209,222,233,242,250,257,263|-42;201707:153,170,189,206,221,234,244,253,260,266|-39;201708:157,179,199,216,229,240,249,257,264,270|-38;201709:161,187,209,228,242,254,264,271,278,283|-31;201710:154,175,194,211,225,236,246,254,261,267|-40;201711:153,171,189,203,215,224,233,239,245,250|-49;201712:160,191,213,227,237,244,250,255,260,264|-44;201801:162,189,213,232,246,256,264,270,275,278|-35;201802:160,187,210,228,242,252,261,269,274,279|-34;201803:157,188,211,225,234,241,247,252,256,260|-46;201804:155,190,217,235,246,254,261,267,273,277|-36;201805:154,186,210,226,236,244,251,257,262,267|-42;201806:153,184,207,222,232,240,247,253,258,263|-44;201807:156,187,209,224,234,242,248,254,259,264|-43;201808:153,180,199,212,222,229,235,241,247,252|-50;201809:155,186,208,223,233,241,249,255,262,267|-41;201810:152,180,202,217,228,236,244,251,257,264|-43;201811:154,183,205,219,229,236,243,248,254,259|-46;201812:150,166,181,193,202,210,217,222,227,231|-61;201901:147,160,173,183,191,199,206,212,218,223|-66;201902:141,151,161,170,177,184,191,197,203,209|-73;201903:127,131,137,144,150,155,161,166,171,175|-92;201904:113,117,126,135,144,152,159,166,173,178|-90;201905:98,100,107,115,122,128,133,138,141,144|-110;201906:82,85,93,101,108,115,120,125,128,131|-118;201907:69,71,78,86,93,100,105,110,114,117|-126;201908:59,61,66,71,74,77,80,83,85,88|-144;201909:58,65,73,79,83,87,91,94,97,100|-137;201910:64,72,80,87,94,99,103,107,110,113|-130;201911:51,55,63,72,79,86,91,96,100,103|-135;201912:60,77,92,102,109,116,121,126,131,136|-117;202001:51,54,61,68,75,80,85,89,92,94|-140;202002:41,45,52,57,61,65,69,73,77,80|-148;202003:13,22,30,36,42,49,56,63,70,78|-150;202004:11,18,26,36,45,55,64,74,82,91|-141;202005:15,21,28,35,44,53,63,72,81,90|-142;202006:13,19,27,35,44,54,63,72,80,88|-143;202007:13,21,29,36,43,51,59,68,76,84|-146;202008:12,19,28,39,50,61,72,83,92,101|-134;202009:7,12,19,27,36,45,55,65,74,83|-145;202010:4,7,12,20,30,40,51,62,72,82|-145;202011:4,6,12,21,31,43,55,68,80,91|-139;202012:2,4,12,23,35,49,63,76,88,100|-134;202101:1,3,12,25,40,55,71,86,100,113|-126;202102:-1,2,24,54,85,113,139,161,179,194|-73;202103:0,2,21,47,75,101,125,147,165,182|-81;202104:-1,2,21,46,72,97,120,139,157,171|-88;202105:-2,2,21,46,72,97,119,138,154,169|-90;202106:1,10,30,54,76,97,114,129,142,152|-102;202107:0,6,20,37,55,71,85,98,109,118|-123;202108:0,7,22,39,56,71,85,97,107,116|-124;202109:0,9,30,53,76,96,114,128,141,151|-103;202110:30,82,118,141,158,171,182,192,202,212|-75;202111:17,62,94,115,130,141,150,158,166,173|-97;202112:32,70,98,119,134,146,154,161,165,169|-100;202201:52,95,124,143,156,166,174,181,187,191|-88;202202:55,114,150,172,184,193,200,206,211,215|-76;202203:110,189,230,250,260,267,272,277,282,288|-39;202204:190,248,271,282,290,295,300,305,309,314|-25;202205:217,268,288,298,306,313,319,326,333,340|-8;202206:278,298,310,325,340,351,357,358,356,351|3;202207:271,275,272,271,274,280,287,296,305,315|-14;202208:321,329,326,326,329,334,342,350,359,368|16;202209:356,362,359,359,361,366,373,380,388,396|32;202210:345,342,335,333,336,343,352,363,374,386|28;202211:334,329,321,318,320,326,333,342,352,361|14;202212:358,359,356,357,362,370,380,392,404,416|47;202301:351,333,321,317,319,325,333,343,354,365|19;202302:396,379,364,357,357,361,367,375,384,393|34;202303:337,306,294,293,298,305,313,320,327,334|5;202304:344,313,301,298,302,308,316,324,331,339|7;202305:388,358,340,332,331,335,341,349,358,367|22;202306:442,420,402,392,389,389,391,394,399,403|39;202307:420,400,386,380,379,382,387,394,401,408|43;202308:404,385,374,370,371,376,382,390,398,406|44;202309:421,412,406,406,409,415,423,432,442,451|69;202310:438,438,439,443,449,457,466,475,485,495|94;202311:425,406,399,400,405,411,419,427,435,442|66;202312:399,368,357,357,362,369,376,383,390,396|41;202401:396,363,352,353,360,369,378,387,395,402|46;202402:404,375,366,368,374,383,392,400,408,415|52;202403:400,367,355,355,360,368,376,384,391,397|42;202404:425,409,402,401,405,411,419,428,437,445|67;202405:424,409,403,402,406,412,419,427,435,443|66;202406:434,416,405,401,402,406,412,418,426,433|59;202407:406,379,370,371,376,383,391,399,405,412|49;202408:391,359,349,352,359,368,376,384,391,397|43;202409:383,353,347,351,360,369,378,386,392,398|43;202410:412,398,396,402,410,419,427,435,443,449|70;202411:407,389,385,389,396,404,412,420,426,432|61;202412:386,374,377,384,394,404,413,421,429,436|63;202501:377,369,374,385,396,407,417,427,435,442|67;202502:373,364,368,376,386,396,406,414,422,429|59;202503:363,356,362,373,386,398,410,420,430,439|66;202504:327,316,325,339,355,369,383,395,405,415|54;202505:326,318,327,341,357,373,388,401,414,425|59;202506:315,311,320,335,350,366,380,393,406,417|54;202507:328,325,334,348,362,377,391,404,416,427|59;202508:324,323,333,347,362,376,391,405,417,429|60;202509:339,341,349,361,373,385,398,410,421,432|60;202510:344,346,354,364,376,387,398,409,420,430|58;202511:363,372,383,394,405,415,425,435,443,452|69;202512:384,398,409,419,429,438,448,457,466,474|81;202601:400,412,420,428,436,445,454,463,472,481|84;202602:409,413,416,420,426,433,441,449,457,466|76;202603:450,458,460,462,465,470,476,482,489,496|91;202604:462,469,470,472,475,480,486,492,498,505|96;202605:447,445,443,444,448,453,460,468,476,484|87;202606:439,434,432,433,437,443,450,457,466,474|82;202607:444,443,444,447,453,460,468,477,486,495|94;202608:459,459,460,463,468,475,483,491,500,508|101;202609:479,484,486,489,495,501,509,517,525,534|115;202610:484,479,476,477,480,484,490,497,503,510|102".split(";").map(r=>{const [ym,rest]=r.split(":"),[fy,tp]=rest.split("|");return{ym,fy:fy.split(",").map(v=>v/100),tp:tp/100}});
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const svg=document.getElementById("curve"),lab=document.getElementById("curvelab");
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+const LAST=YC.length-1,YMIN=-0.5,YMAX=5.75;
+let W=0,H=0,rules=[],kpath=null,ticks=null,pos=0,target=LAST,intro=!still.matches,t0=performance.now(),raf=0,visible=true,lastLab="";
+const curveAt=(i)=>{ // interpolate between months, returns 10 yields
+ const a=Math.max(0,Math.min(LAST,i)),lo=Math.floor(a),hi=Math.min(LAST,lo+1),f=a-lo;
+ return YC[lo].fy.map((v,k)=>v+(YC[hi].fy[k]-v)*f);
+};
+const build=()=>{
+ W=svg.clientWidth;H=svg.clientHeight;if(!W||!H)return false;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const n=Math.round(H/8);let html="";
+ for(let j=0;j<=n;j++)html+=`<path opacity="${(0.4+0.4*(j/n)).toFixed(2)}"/>`;
+ html+=`<path class="k"/><g id="ticks"></g>`;
+ svg.innerHTML=html;
+ rules=[...svg.querySelectorAll("path:not(.k)")];kpath=svg.querySelector(".k");ticks=svg.querySelector("#ticks");
+ return true;
+};
+const frame=(now)=>{
+ raf=0;if(!W&&!build())return;
+ const t=(now-t0)/1000,moving=!still.matches;
+ if(intro){const d=Math.min(1,t/6.5),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
+ else pos+=(target-pos)*(moving?0.09:1);
+ const ys=curveAt(pos),x0=W*0.08,x1=W*0.92,step=W<560?12:7;
+ const yv=v=>H*0.9-(v-YMIN)/(YMAX-YMIN)*H*0.78;
+ // smooth curve through tenors 1..10 (Catmull-Rom), flat to the edges
+ const px=k=>x0+(x1-x0)*k/9;
+ const yc=x=>{
+  if(x<=x0)return yv(ys[0]);if(x>=x1)return yv(ys[9]);
+  const u=(x-x0)/(x1-x0)*9,k=Math.floor(u),f=u-k;
+  const p0=ys[Math.max(0,k-1)],p1=ys[k],p2=ys[Math.min(9,k+1)],p3=ys[Math.min(9,k+2)];
+  return yv(0.5*((2*p1)+(-p0+p2)*f+(2*p0-5*p1+4*p2-p3)*f*f+(-p0+3*p1-3*p2+p3)*f*f*f));
+ };
+ const n=rules.length-1,tt=moving?t:0,R=Math.min(110,W*0.12);
+ // two wave sources drift along the curve and send out rings, like a pebble dropped in water
+ const src=[0,0.5].map(o=>{const sx=x0+(x1-x0)*((tt*0.045+o)%1);return[sx,yc(sx)]});
+ for(let j=0;j<=n;j++){
+  const base=j*H/n;let d="";
+  for(let x=0;x<=W+step;x+=step){
+   const c=yc(x),dist=base-c;
+   // lines part around the curve: above it they lift, below it they sink
+   let y=base+13*Math.tanh(dist/7)*Math.exp(-Math.abs(dist)/22); // smooth through zero, so no line jumps across the curve
+   for(const [sx,sy] of src){const r=Math.hypot(x-sx,base-sy);y+=4.2*Math.sin(r*0.085-tt*2.1)*Math.exp(-r/R);}
+   // a slow swell so the whole field breathes
+   y+=1.8*Math.sin(x*0.007+tt*0.55+j*0.42)+1.1*Math.sin(x*0.019-tt*0.8+j*0.9)+0.6*Math.sin(x*0.043+tt*1.3-j*0.35);
+   d+=(x?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+  }
+  rules[j].setAttribute("d",d);
+ }
+ let k="";for(let x=x0;x<=x1+0.1;x+=step)k+=(k?"L":"M")+x.toFixed(1)+" "+yc(x).toFixed(1);
+ kpath.setAttribute("d",k);
+ if(ticks.dataset.w!=W){ticks.dataset.w=W;ticks.innerHTML=[1,2,3,5,7,10].map(m=>`<text x="${px(m-1).toFixed(1)}" y="${H-3}" text-anchor="middle">${m}y</text>`).join("");}
+ const m=YC[Math.round(Math.max(0,Math.min(LAST,pos)))],y10=ys[9];
+ const txt=`<b>${MON[+m.ym.slice(4)-1]} ${m.ym.slice(0,4)}</b> · 10y ${y10.toFixed(2)}% · AU yield curve`;
+ if(txt!==lastLab){lab.innerHTML=txt;lastLab=txt;}
+ if(visible&&(moving||intro||Math.abs(target-pos)>0.01))raf=requestAnimationFrame(frame);
+};
+const kick=()=>{if(!raf&&visible)raf=requestAnimationFrame(frame)};
+// scroll: from the top, scrolling down rewinds the curve through the decade, reaching Nov 2016 as the band leaves the screen
+const band=svg.parentElement;
+const onScroll=()=>{
+ const r=band.getBoundingClientRect(),span=Math.max(1,r.bottom+window.scrollY);
+ const p=Math.max(0,Math.min(1,window.scrollY/span));
+ target=LAST*(1-p);
+ if(window.scrollY>4)intro=false;
+ kick();
+};
+addEventListener("scroll",onScroll,{passive:true});
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()}).observe(band);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){kick()}});
+new ResizeObserver(()=>{if(build())kick()}).observe(svg);
+onScroll();
+}
+</script>
+</body>
+</html>
