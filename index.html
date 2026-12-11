@@ -113,6 +113,7 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
         <ul class="links mono">
           <li><a href="#research">Research</a></li>
           <li><a href="#editorials">Editorials</a></li>
+          <li><a href="#notes">Notes</a></li>
           <li><a href="#cv">CV</a></li>
         </ul>
       </div>
@@ -137,6 +138,11 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
   <section id="editorials" aria-labelledby="h-editorials">
     <h2 id="h-editorials">Editorials</h2>
     <div id="writings"></div>
+  </section>
+
+  <section id="notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">Practitioner&rsquo;s notes</h2>
+    <div id="notelist"></div>
   </section>
 
   <section id="cv" aria-labelledby="h-cv">
@@ -228,6 +234,8 @@ const WRITING=[
   sum:"For decades exchange rates have been hard to link to any fundamental. Since the global financial crisis the US dollar has moved closely with global risk appetite and with US purchases of foreign bonds, measures that explained almost none of its movement before 2007. The column asks whether this reconnect is a passing feature of the post-crisis years or a lasting break.",
   links:[["Column","https://cepr.org/voxeu/columns/exchange-rate-reconnect"]]}
 ];
+/* practitioner's notes: copies of LinkedIn articles, one page each under notes/ */
+const NOTES=[{"y": "2026","date": "11 May 2026","title": "How will the capital gains change create winners and losers?","url": "notes/capital-gains-winners-losers.html","li": "https://www.linkedin.com/pulse/how-capital-gains-change-create-winners-losers-andrew-lilley-zxdfc/"},{"y": "2025","date": "17 February 2025","title": "The history, principle, and intricacies, of \"underlying inflation\"","url": "notes/underlying-inflation.html","li": "https://www.linkedin.com/pulse/history-principle-intricacies-underlying-inflation-andrew-lilley-i8rmc/"},{"y": "2024","date": "23 June 2024","title": "How to avoid being tricked by monthly CPI, part 2","url": "notes/monthly-cpi-part-2.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-part-2-andrew-lilley-qd6rc/"},{"y": "2024","date": "28 May 2024","title": "How to avoid being tricked by monthly CPI","url": "notes/monthly-cpi.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-andrew-lilley-1di6c/"}];
 /* external links under the role line; leave a url empty to hide that button */
 const SOCIAL=[
  ["Google Scholar","https://scholar.google.com/citations?user=wW4hmJQAAAAJ",'<path d="M12 3 1 9.5l11 6.5 9-5.3V17h2V9.5zM5 13.2v3.6C6.7 18.8 9.2 20 12 20s5.3-1.2 7-3.2v-3.6l-7 4.1z"/>'],
@@ -254,6 +262,11 @@ const render=(list,el,k)=>{
 };
 render(PAPERS,"papers","p");
 render(WRITING,"writings","w");
+{const ys=[...new Set(NOTES.map(n=>n.y))];
+document.getElementById("notelist").innerHTML=ys.map(y=>`<div class="group mono">${esc(y)}</div><ol class="items">${NOTES.filter(n=>n.y===y).map(n=>`<li class="item">
+ <div class="meta mono"><span class="v">LinkedIn</span><span>&middot;</span><span>${esc(n.date)}</span></div>
+ <h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>
+ <div class="acts mono"><a href="${esc(n.url)}">Read</a><a href="${esc(n.li)}">Original</a></div></li>`).join("")}</ol>`).join("");}
 
 /* Australian yield curve, monthly, Nov 2016 to Oct 2026.
    Source: AOFM term premium estimates (OLS decomposition), model-fitted zero-coupon

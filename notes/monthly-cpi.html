@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to avoid being tricked by monthly CPI · Andrew Lilley</title>
+<meta name="description" content="The monthly CPI release in Australia is easily the most difficult statistic to interpret.">
+<link rel="canonical" href="https://andrewlilley.github.io/notes/monthly-cpi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1ece2,#16140f);
+--ink:light-dark(#1b1a17,#ece6da);
+--soft:light-dark(#5f5a50,#aaa294);
+--faint:light-dark(#8d8678,#7d766a);
+--rule:light-dark(#d6cfc1,#36322a);
+--acc:light-dark(#a6452b,#e08a6c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Newsreader",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,a:focus-visible{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:28px 0 0}
+.top .name{font:400 26px/1 "Instrument Serif",Georgia,serif;text-decoration:none}
+.top .back{text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.top .back:hover,.top .back:focus-visible{color:var(--ink);border-color:var(--ink)}
+header.art{padding:clamp(40px,7vw,80px) 0 12px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.meta{color:var(--faint);text-transform:uppercase;display:flex;flex-wrap:wrap;gap:0 10px}
+.meta .v{color:var(--acc)}
+h1{font:400 clamp(38px,6.4vw,60px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
+article p{margin:0 0 1.05em}
+article h2{font:500 20px/1.35 "Newsreader",Georgia,serif;margin:2em 0 .7em;text-wrap:balance}
+article ol.q{margin:0 0 1.2em;padding-left:1.4em}
+article ol.q li{margin:0 0 .35em;padding-left:.2em}
+figure{margin:1.6em 0 1.8em}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:2px;padding:clamp(4px,1.2vw,10px)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+table.w{min-width:640px}
+th,td{padding:7px 10px;text-align:right;vertical-align:bottom;border-bottom:1px solid var(--rule)}
+thead th,thead td{font:500 11.5px/1.35 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--soft);text-transform:uppercase}
+thead tr:last-child th{border-bottom:1px solid var(--ink)}
+th.grp,td.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--ink)}
+th.l,tbody th,td.era{text-align:left}
+tbody th{font-weight:400}
+td.era{white-space:nowrap;color:var(--soft);font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;width:9em}
+tfoot th,tfoot td{font-weight:500;border-top:1px solid var(--ink);border-bottom:none}
+.tnotes{margin:14px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
+.tnotes p{margin:0 0 .4em}
+.math{overflow-x:auto;overflow-y:hidden;margin:.2em 0 1.1em;padding:.15em 0}
+.katex{font-size:1.06em}
+figcaption{color:var(--soft);font-size:12.5px;line-height:1.5;margin:10px 0 0;letter-spacing:.03em}
+.fn{margin:2.4em 0 0;padding:16px 0 0 1.6em;border-top:1px solid var(--rule);color:var(--soft);font-size:15px;list-style:none;counter-reset:none}
+.fn li{margin:0 0 .3em;text-indent:-1.2em}
+.src{margin:2.4em 0 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;text-transform:uppercase}
+.src a{color:var(--soft)}
+footer{margin:clamp(40px,6vw,64px) 0 0;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="name" href="../">Andrew Lilley</a><a class="back mono" href="../#notes">All notes</a></nav>
+  <header class="art">
+    <div class="meta mono"><span class="v">Practitioner&rsquo;s note</span><span>&middot;</span><time datetime="2024-05-28">28 May 2024</time></div>
+    <h1>How to avoid being tricked by monthly CPI</h1>
+  </header>
+  <article>
+<p>The monthly CPI release in Australia is easily the most difficult statistic to interpret. Today we’ll receive the monthly CPI for April, and it’s likely to show a reacceleration in the pace of monthly and quarterly inflation - which will bring some panicked dicussion with it. In this post I’m going to explain the first three most common mistakes in reading the monthly CPI series and how to avoid them (or being fooled by them).</p>
+<h2>Pitfall #1: Ex volatiles doesn’t mean what’s volatile in the monthly series. Monthly CPI, even ex volatiles, is all about travel.</h2>
+<p>This is the most common one - people will quote the ex volatiles series expecting that it’s a good read of the true pace of monthly inflation. But you should note - the ex volatiles series doesn’t refer to what’s volatile in the monthly release. The language “ex-volatiles” is just matching the nomenclature of a series that was published in the 1990s - when the most volatile parts of inflation were fruit and veg and petrol. The most volatile component in the monthly series is travel, which is still included in “ex volatiles.” The below chart shows the average absolute (positive or negative) percentage change in the monthly CPI due to Travel, Fruit, Veg and Fuel, and everything else. Travel itself, around 5% of the basket, has twice the effect of fruit and fuel, and slightly more than the rest of the basket combined. This means that the ex-volatiles change, from one month to the next, is mostly a measurement of travel prices, not a measurement of broad inflation.</p>
+<figure><img src="../assets/notes/cpi1-1.webp" alt="Chart: travel is the largest contributor to the change in monthly CPI. Average absolute contribution of travel, everything else, and fruit, veg and fuel." width="1303" height="890" loading="lazy" decoding="async"></figure>
+<p>And that's the average month - sometimes travel is pushing monthly inflation up by 1%, or down by 0.5%, all on its own.</p>
+<figure><img src="../assets/notes/cpi1-2.webp" alt="Chart: travel is the most volatile component, sometimes moving monthly inflation by 1%. Distribution of contributions to monthly inflation." width="1332" height="891" loading="lazy" decoding="async"></figure>
+<h2>Pitfall #2: Most of the data series should not be interpreted sub-annually. Even using ex-volatiles is worse than just using all items.</h2>
+<p>This leads to the second most common mistake - looking at anything other than “ex volatiles and travel” as measure of inflation.</p>
+<p>A very natural thing to do is to look at the 1 month change in monthly CPI and think it has meaning - after all, it’s called the “monthly indicator”. But if you look at the chart below, it has almost no predictive power for the next 3 months of inflation (Rsq of 1%).</p>
+<figure><img src="../assets/notes/cpi1-3.webp" alt="Chart: one month of CPI change has no meaning due to the survey design. Scatter of one month change against the next three months, R squared below 0.01." width="1281" height="910" loading="lazy" decoding="async"></figure>
+<p>Using the seasonally adjusted headline CPI can improve this, but more commonly people will use the ex volatiles measure, expecting that will have extracted a central signal from the noise. Surprisingly, that's not true, because ex volatiles both includes travel AND is not seasonally adjusted. In the below chart I show the amount of signal in each of these various measures by looking at how well they predict the next three months of inflation. The non-seasonally adjusted headline is the worst, but the next worst is the one month change in the ex volatiles measure, which is barely any better, as there's no seasonally adjusted version. It's worse than seasonally adjusted headline inflation, which is at least taking the seasonality out of travel.</p>
+<p>The measure that blows the rest away in terms of forecasting is “CPI ex volatiles and travel, seasonally adjusted”. You could do nothing else and have a pretty good forecast of where inflation will be over the next 3 months.</p>
+<figure><img src="../assets/notes/cpi1-4.webp" alt="Chart: the only inflation indicators worth looking at are the ones which exclude travel. Persistence of five measures of CPI inflation." width="1568" height="538" loading="lazy" decoding="async"></figure>
+<h2>Pitfall #3: Annualising anything that’s below 3m is rarely okay</h2>
+<p>The monthly CPI measures around half of goods monthly, a further 40% once per quarter, and around 10% once per year. When you're annualising something on a 1 month basis, you're only annualising monthly inflation for some goods, but for the stuff that's measured quarterly in that month (eg hairdressing in Feb), you're taking all the inflation that's happened over 3 months and multiplying that by 12. For the stuff not measured in that month, you're projecting zero inflation. (Even seasonally adjusting can't fix this, but that's a whole post on its own.)</p>
+<p>The below chart summarises this problem - if every item in the basket was increasing at a 2.5% rate, you’d get the below pattern – January would measure as +0.13% while Feb would be +0.33% - with no change in underlying inflation. Even though half of the CPI is measured monthly, it’s the quarterly (and annual!) stuff that’s giving you multiple months of inflation in that month, so they are the largest contributors.</p>
+<p>This meant that in January, inflation (ex volatiles and travel) was flat on the month. This was broadly interpreted as a sign that inflation was crushed and the RBA would be cutting soon. But January has the equal lowest weight on goods updating quarterly and annually. Then in Feb, headline and all exclusion measures of inflation were annualising above target again, but that’s just because of high inflation in education, which updates once per year.</p>
+<h2>Next week I'll post the second part - how subsidies are going to be driving most of the variation in monthly CPI.</h2>
+  </article>
+  <p class="src mono">First published on <a href="https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-andrew-lilley-1di6c/">LinkedIn</a>, 28 May 2024</p>
+  <footer class="mono">
+    <span>&copy; 2026 Andrew Lilley</span>
+    <span>Views are my own.</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The history, principle, and intricacies, of "underlying inflation" · Andrew Lilley</title>
+<meta name="description" content="&quot;Underlying inflation&quot; is in its glow-up era.">
+<link rel="canonical" href="https://andrewlilley.github.io/notes/underlying-inflation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1ece2,#16140f);
+--ink:light-dark(#1b1a17,#ece6da);
+--soft:light-dark(#5f5a50,#aaa294);
+--faint:light-dark(#8d8678,#7d766a);
+--rule:light-dark(#d6cfc1,#36322a);
+--acc:light-dark(#a6452b,#e08a6c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Newsreader",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,a:focus-visible{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:28px 0 0}
+.top .name{font:400 26px/1 "Instrument Serif",Georgia,serif;text-decoration:none}
+.top .back{text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.top .back:hover,.top .back:focus-visible{color:var(--ink);border-color:var(--ink)}
+header.art{padding:clamp(40px,7vw,80px) 0 12px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.meta{color:var(--faint);text-transform:uppercase;display:flex;flex-wrap:wrap;gap:0 10px}
+.meta .v{color:var(--acc)}
+h1{font:400 clamp(38px,6.4vw,60px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
+article p{margin:0 0 1.05em}
+article h2{font:500 20px/1.35 "Newsreader",Georgia,serif;margin:2em 0 .7em;text-wrap:balance}
+article ol.q{margin:0 0 1.2em;padding-left:1.4em}
+article ol.q li{margin:0 0 .35em;padding-left:.2em}
+figure{margin:1.6em 0 1.8em}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:2px;padding:clamp(4px,1.2vw,10px)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+table.w{min-width:640px}
+th,td{padding:7px 10px;text-align:right;vertical-align:bottom;border-bottom:1px solid var(--rule)}
+thead th,thead td{font:500 11.5px/1.35 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--soft);text-transform:uppercase}
+thead tr:last-child th{border-bottom:1px solid var(--ink)}
+th.grp,td.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--ink)}
+th.l,tbody th,td.era{text-align:left}
+tbody th{font-weight:400}
+td.era{white-space:nowrap;color:var(--soft);font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;width:9em}
+tfoot th,tfoot td{font-weight:500;border-top:1px solid var(--ink);border-bottom:none}
+.tnotes{margin:14px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
+.tnotes p{margin:0 0 .4em}
+.math{overflow-x:auto;overflow-y:hidden;margin:.2em 0 1.1em;padding:.15em 0}
+.katex{font-size:1.06em}
+figcaption{color:var(--soft);font-size:12.5px;line-height:1.5;margin:10px 0 0;letter-spacing:.03em}
+.fn{margin:2.4em 0 0;padding:16px 0 0 1.6em;border-top:1px solid var(--rule);color:var(--soft);font-size:15px;list-style:none;counter-reset:none}
+.fn li{margin:0 0 .3em;text-indent:-1.2em}
+.src{margin:2.4em 0 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;text-transform:uppercase}
+.src a{color:var(--soft)}
+footer{margin:clamp(40px,6vw,64px) 0 0;padding:22px 0 40px;border-top:1px solid var(--rule);color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="name" href="../">Andrew Lilley</a><a class="back mono" href="../#notes">All notes</a></nav>
+  <header class="art">
+    <div class="meta mono"><span class="v">Practitioner&rsquo;s note</span><span>&middot;</span><time datetime="2025-02-17">17 February 2025</time></div>
+    <h1>The history, principle, and intricacies, of "underlying inflation"</h1>
+  </header>
+  <article>
+<p>"Underlying inflation" is in its glow-up era. In Australia, more people have googled "trimmed mean" and "underlying inflation" in the past six months than had done the same in the ten years prior.</p>
+<p>Not all the coverage has been positive though. When the RBA eschewed rate cuts in 2024, commentators complained that the RBA is "mandated to target headline inflation," and their focus on underlying inflation was both misguided and outside of their remit.</p>
+<p>As a long-time fan of underlying inflation, I'm dedicating two posts to a primer on its motivation, history, and intricacies, covering off the following questions:</p>
+<ol class="q"><li>Where did the concept of "underlying inflation" originate, why does the RBA use it, and why has it become synonymous with "trimmed mean"?</li><li>If it's clearly superior, why don't we ever see the major global central banks (the Fed, the ECB, the BoE) referring to it?</li><li>The ABS now publish two trimmed means - an "annual trimmed mean" and an "annual movement in trimmed mean." How do they differ, which should we focus on?</li><li>Why can excluding information entirely make it better. And with nearly 90 items in the basket, why don't we have a large enough sample of inflation to avoid having to drop items?</li><li>Why is trimming 15% off considered the right thing to do?</li><li>What are the pitfalls of trimmed mean?</li></ol>
+<p>Today I'm going to focus on the first three - the philosophy, history, and evolution of "underlying inflation" in Australia. Tomorrow I'll do a post on the technical side - the intricacies and limitations.</p>
+<h2>1. Where did the concept of "underlying inflation" originate, and why does the RBA use it when their mandate is headline inflation?</h2>
+<p>This is a rare instance in economics where something was born out of necessity before it was developed in theory. Part of the reason the RBA focuses on underlying inflation now is that it was the <em>original target given to the RBA when it adopted inflation targeting in the 90s</em>.</p>
+<p>The agreement between the Treasury and the RBA was that the role of the RBA was to keep <em>underlying inflation</em> between 2 and 3 percent . Headline CPI did not feature at all in their agreement on the RBA's original remit.¹</p>
+<p>The remit was formally codified in 2003 to be "CPI inflation" in 2003, but the RBA continued to focus on underlying inflation in its assessment of the economy. The reason is the RBA can only target future headline inflation - the current rate of inflation is already determined. And herein lies the key - underlying inflation today is a better forecast of headline inflation inflation tomorrow than the most recent print of headline inflation. So focusing on underlying inflation today is a means to targeting headline CPI tomorrow.</p>
+<p>But this leaves up to interpretation the true measure of "underlying inflation." In figure 1 below, I record what the RBA considered to be underlying inflation at the time.</p>
+<figure class="t"><div class="tbl"><table><thead><tr><th class="l" scope="col">Era</th><th class="l" scope="col">Underlying inflation measure</th></tr></thead><tbody><tr><td class="era">1991–1995</td><td>CPI ex interest and volatiles</td></tr><tr><td class="era">1995–1998</td><td>Treasury underlying inflation (exclusion measure)</td></tr><tr><td class="era">1998–2005</td><td>Weighted median, ex interest and tax</td></tr><tr><td class="era">2005–2006</td><td>Trimmed mean</td></tr><tr><td class="era">2007–2009</td><td>Average of weighted median and trimmed mean</td></tr><tr><td class="era">2009–2025</td><td>Trimmed mean</td></tr></tbody></table></div><figcaption class="mono">Fig 1: History of the "underlying inflation" measure for the RBA.</figcaption></figure>
+<p>The RBA has always discussed "underlying inflation", but the meaning has changed over time. From the the 1970s through to the late 80s, it referred to the "underlying inflation" basket calculated by the Australian Treasury (not the ABS), which excluded various items. At one point the exclusions comprised around 50% of the basket.² According to former Governor Glenn Stevens, this was the underlying measure of inflation that the RBA targeted until 1998 - “until late in 1998, the usual metric was the Treasury underlying series."³</p>
+<p>Then come 1998, the RBA declared "the Bank's view is that the inflation target should from now on be expressed in terms of the published CPI," and that the Treasurer of the day - Peter Costello - had approved this change.⁴ The switch to headline CPI was then formalised in the next Statement on the Conduct of Monetary Policy in 2003.</p>
+<p>Soon after, the RBA started referring to a range of underlying inflation indicators, bringing to bear trimmed mean and weighted median alongside the treasury measure (<em>fig 1 above)</em>. Weighted median was calculated by taking all 87 items in the CPI, ordering then from most inflation to least, and finding the median rate. Trimmed mean dropped the top and bottom 15%, and took a weighted average of the rest. First, weighted median was considered the superior - and that became the underlying inflation forecast from 1998 to 2005. Stevens wrote: “the median CPI is the measure often used by the Bank’s professional staff”.⁵</p>
+<p>Over time, trimmed mean started to gain the same footing as weighted median, due to research on its superior statistical properties.⁶ By 2007 the RBA had shifted to using the average of the two measures as the definition of "underlying inflation", and it became folklore that "underlying inflation" was synonymous with the mid-point of the two measures. After a few years, and with no apparent explanation, the RBA then dropped weighted median and focused on trimmed mean as the best measure of "underlying inflation." Nowadays, the RBA rarely even mentions the words "underlying inflation" - they simply say "trimmed mean."</p>
+<h2>2. If it's clearly superior, why don't we ever see the major global central banks (the Fed, the ECB, the BoE) referring to it?</h2>
+<p>Australia is indeed a bit ahead of the curve in this regard. The Fed and the ECB still focus on the inferior "exclusion measures" - like the Treasury measure of old in Australia. They focus on measures which remove specific volatile categories - namely food and energy in the US. It's not that they do so because they believe these measures to be better - they also know that they'd be better off with a statistical transformation of inflation. But independent central banking- like all politics- is the doctrine of the possible, not of the ideal. You need the public to tacitly support what you do, and that's impossible if they don't understand what you're doing. They've targeted exclusion measures - which are halfway to the ideal, but not fully there - for decades, and it will be difficult to change now.</p>
+<p>The regional Federal Reserve banks have started publishing their own statistical transformations - the Dallas Fed shows trimmed mean PCE with 31% trimmed off the top, and 24% from the bottom (try explaining that every month!).⁷ The Cleveland Fed publish a trimmed mean CPI each month.⁸</p>
+<h2>3. The ABS now publish two trimmed means - an "annual trimmed mean" and an "annual movement in trimmed mean." How do they differ, which should we focus on?</h2>
+<p>Since the ABS started publishing monthly CPI in late 2022, we have had two competing measures of trimmed mean. The traditional one that is most commonly referenced is called "Trimmed mean" by the ABS, and they publish the year on year rate in their quarterly CPI release - currently 3.2%. Another is the "Annual trimmed mean" which is published in their monthly CPI release - currently 2.7%.</p>
+<p>You will often read that "annual trimmed mean is an imperfect measure" or that it "has technical issues." By this, the authors mean to say that it does not give you a good prediction of the next year on year change in a chained quarterly trimmed mean.</p>
+<p>The difference between the two lies in what's trimmed in and out. The traditional quarterly release makes the trimming determination each quarter, and then chains four of them together for the year on year rate. So most items are "sometimes in" and "sometimes out" on a yearly basis, almost no items are "always out" or "always in." This statistical schizophrenia creates problems not just for interpretation, but also for measurement.</p>
+<p>One of the properties of the trimming function your want is that it's "monotonic" - if one item in the basket goes down, you'd want the trimmed mean rate to either go down, or at least stay the same. You definitely wouldn't want it to go up. The quarterly trimmed mean rate, and the new monthly "annual trimmed mean" are monotonic. The problem is that the traditional chained trimmed mean is not when chained into a yearly rate. Suppose that something drops -10% in Q1, and then increases by +2% in each of Q2, Q3, and Q4 (electricity has done something like this due to subsidies). This pushes trimmed mean down in the new Monthly Trimmed yearly measure, because it's price fell, and its trimmed out low. But perversely it pushes inflation up in the Quarterly Trimmed YoY measure, even though the item is in deflation, because it's down only in one quarter, and up in three quarters.</p>
+<p>The scale of this problem depends on how volatile the subcomponents of inflation are at the time. Generally, it's not too much of an issue, but it has been for the past two years. For this reason, it's preferable to use the new monthly measure.</p>
+<p>The two are graphed below. The monthly annual measure looks to be more volatile, but that's just because it's published less frequently, and the quarterly measure does some averaging by design.</p>
+<figure><img src="../assets/notes/und-2.webp" alt="Chart: annual trimmed mean from the monthly CPI against trimmed mean CPI year on year (quarterly chained), 2019 to 2025." width="1400" height="860" loading="lazy" decoding="async"><figcaption class="mono">The annual trimmed mean from the monthly CPI release looks more volatile, but that's just because it updates with a higher frequency.</figcaption></figure>
+<p>Tomorrow I'll write the second part - the technical side of trimmed mean - the derivation of the measure, and its pitfalls.</p>
+<ol class="fn"><li>¹ <a href="https://www.rba.gov.au/monetary-policy/framework/stmt-conduct-mp-1-14081996.html">RBA, Statement on the conduct of monetary policy, 1996</a></li><li>² <a href="https://www.rba.gov.au/publications/bulletin/1994/aug/1.html">RBA, Bulletin 1994</a></li><li>³ <a href="https://www.rba.gov.au/publications/bulletin/1999/may/pdf/bu-0599-2.pdf">RBA, Bulletin 1999</a></li><li>⁴ <a href="https://www.rba.gov.au/publications/bulletin/1998/oct/1.html">RBA, Bulletin 1998</a></li><li>⁵ <a href="https://www.rba.gov.au/speeches/2003/sp-dg-100403.html">RBA, Speech (Stevens) 2003</a></li><li>⁶ <a href="https://www.rba.gov.au/publications/rdp/2006/pdf/rdp2006-10.pdf">RBA, RDP (Brischetto and Richards), 2006</a></li><li>⁷ <a href="https://www.dallasfed.org/research/pce">Federal Reserve Bank of Dallas, 2025</a></li><li>⁸ <a href="https://www.clevelandfed.org/indicators-and-data/median-cpi">Federal Reserve Bank of Cleveland, 2025</a></li></ol>
+  </article>
+  <p class="src mono">First published on <a href="https://www.linkedin.com/pulse/history-principle-intricacies-underlying-inflation-andrew-lilley-i8rmc/">LinkedIn</a>, 17 February 2025</p>
+  <footer class="mono">
+    <span>&copy; 2026 Andrew Lilley</span>
+    <span>Views are my own.</span>
+  </footer>
+</div>
+</body>
+</html>
