@@ -345,7 +345,7 @@ const frame=(now)=>{
  const t=(now-t0)/1000,moving=!still.matches;
  if(intro){const d=Math.min(1,t/39),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
  else pos+=(target-pos)*(moving?0.09:1);
- const ys=curveAt(pos),x0=W*0.08,x1=W*0.92,step=W<560?12:7;
+ const ys=curveAt(pos),x0=W*0.02,x1=W*0.96,step=W<560?12:7;
  const yv=v=>H*0.9-(v-YMIN)/(YMAX-YMIN)*H*0.78;
  // smooth curve through the cash rate and tenors 1..10 (Catmull-Rom), flat to the edges
  const px=k=>x0+(x1-x0)*k/10;
@@ -389,7 +389,7 @@ const frame=(now)=>{
  }
  let k="";for(let x=x0;x<=x1+0.1;x+=step)k+=(k?"L":"M")+x.toFixed(1)+" "+yc(x).toFixed(1);
  kpath.setAttribute("d",k);
- if(ticks.dataset.w!=W){ticks.dataset.w=W;ticks.innerHTML=[0,1,2,3,5,7,10].map(m=>`<text x="${px(m).toFixed(1)}" y="${H-3}" text-anchor="middle">${m?m+"y":"Cash"}</text>`).join("");}
+ if(ticks.dataset.w!=W){ticks.dataset.w=W;ticks.innerHTML=[0,1,2,3,5,7,10].map(m=>`<text x="${Math.max(14,px(m)).toFixed(1)}" y="${H-3}" text-anchor="middle">${m?m+"y":"Cash"}</text>`).join("");}
  const m=YC[Math.round(Math.max(0,Math.min(LAST,pos)))],y10=ys[10];
  const txt=`<b>${MON[+m.ym.slice(4)-1]} ${m.ym.slice(0,4)}</b> · 10y ${y10.toFixed(2)}% · AU yield curve`;
  if(txt!==lastLab){lab.innerHTML=txt;lastLab=txt;}
