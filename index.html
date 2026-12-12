@@ -167,13 +167,13 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
       <div class="when mono">Current</div>
       <p class="what">Chief interest rate strategist, Barrenjoey, Sydney <span>&middot; Australian and New Zealand rates, the RBA and the RBNZ</span></p>
       <div class="when mono">Earlier</div>
-      <p class="what">Research Scientist, Facebook</p>
+      <p class="what">Research Scientist, Facebook, San Francisco</p>
       <div class="when mono">Earlier</div>
-      <p class="what">Research Specialist, NBER</p>
+      <p class="what">Research Specialist, NBER, Boston</p>
       <div class="when mono">Earlier</div>
       <p class="what">Teaching Fellow, Harvard Business School and Harvard University</p>
       <div class="when mono">Earlier</div>
-      <p class="what">Interest rate strategist, UBS</p>
+      <p class="what">Interest rate strategist, UBS, Sydney</p>
       <div class="when mono">Earlier</div>
       <p class="what">Chef of Cheeseburgers, McDonald&rsquo;s</p>
 
@@ -340,7 +340,7 @@ const build=()=>{
 const frame=(now)=>{
  raf=0;if(!W&&!build())return;
  const t=(now-t0)/1000,moving=!still.matches;
- if(intro){const d=Math.min(1,t/19.5),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
+ if(intro){const d=Math.min(1,t/39),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
  else pos+=(target-pos)*(moving?0.09:1);
  const ys=curveAt(pos),x0=W*0.08,x1=W*0.92,step=W<560?12:7;
  const yv=v=>H*0.9-(v-YMIN)/(YMAX-YMIN)*H*0.78;
