@@ -169,7 +169,7 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
       <div class="when mono">Earlier</div>
       <p class="what">Research Scientist, Facebook, San Francisco</p>
       <div class="when mono">Earlier</div>
-      <p class="what">Research Specialist, NBER, Boston</p>
+      <p class="what">Research Specialist, National Bureau of Economic Research, Boston</p>
       <div class="when mono">Earlier</div>
       <p class="what">Teaching Fellow, Harvard Business School and Harvard University</p>
       <div class="when mono">Earlier</div>
@@ -355,15 +355,24 @@ const frame=(now)=>{
  const n=rules.length-1,tt=moving?t:0,R=Math.min(110,W*0.12);
  // two wave sources drift along the curve and send out rings, like a pebble dropped in water
  const src=[0,0.5].map(o=>{const sx=x0+(x1-x0)*((tt*0.045+o)%1);return[sx,yc(sx)]});
+ // each line keeps to one side of the curve: lines above it stay above, lines below stay below
+ let cm=0,cc=0;for(let x=0;x<=W;x+=step*4){cm+=yc(x);cc++;}
+ const r=Math.min(0.85,Math.max(0.15,cm/cc/H)),G=3;
  for(let j=0;j<=n;j++){
-  const base=j*H/n;let d="";
+  const u=(j+0.5)/(n+1),s=u<r?-1:1;let d="";
   for(let x=0;x<=W+step;x+=step){
-   const c=yc(x),dist=base-c;
+   const c=yc(x);
+   // fold the field so it follows the curve near it and stays flat at the edges
+   const lin=s<0?(u/r)*(c-G):c+G+((u-r)/(1-r))*(H-c-G);
+   const g=Math.abs(lin-c);
    // lines part around the curve: above it they lift, below it they sink
-   let y=base+13*Math.tanh(dist/7)*Math.exp(-Math.abs(dist)/22); // smooth through zero, so no line jumps across the curve
-   for(const [sx,sy] of src){const r=Math.hypot(x-sx,base-sy);y+=4.2*Math.sin(r*0.085-tt*2.1)*Math.exp(-r/R);}
+   let off=g+13*Math.tanh(g/7)*Math.exp(-g/22),w=0;
+   for(const [sx,sy] of src){const q=Math.hypot(x-sx,lin-sy);w+=4.2*Math.sin(q*0.085-tt*2.1)*Math.exp(-q/R);}
    // a slow swell so the whole field breathes
-   y+=1.8*Math.sin(x*0.007+tt*0.55+j*0.42)+1.1*Math.sin(x*0.019-tt*0.8+j*0.9)+0.6*Math.sin(x*0.043+tt*1.3-j*0.35);
+   w+=1.8*Math.sin(x*0.007+tt*0.55+j*0.42)+1.1*Math.sin(x*0.019-tt*0.8+j*0.9)+0.6*Math.sin(x*0.043+tt*1.3-j*0.35);
+   off+=s*w;
+   off=2.5+2*Math.log1p(Math.exp((off-2.5)/2)); // a soft floor: the wave can press toward the curve but never reach it
+   const y=c+s*off;
    d+=(x?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
   }
   rules[j].setAttribute("d",d);
