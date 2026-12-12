@@ -81,7 +81,7 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:" +";color:var(--faint)}
 details[open] summary::after{content:" \2212"}
-.code{flex-basis:100%;margin:10px 0 0;padding:12px 14px;background:color-mix(in srgb,var(--rule) 35%,transparent);font:12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre;text-transform:none;tab-size:2}
+.code{flex-basis:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:10px 0 0;padding:12px 14px;background:color-mix(in srgb,var(--rule) 35%,transparent);font:12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre;text-transform:none;tab-size:2}
 .code+.code{margin-top:8px}
 .abs{flex-basis:100%;margin:10px 0 0;color:var(--soft);font-size:16px;max-width:66ch}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
