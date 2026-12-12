@@ -295,7 +295,7 @@ const build=()=>{
 const frame=(now)=>{
  raf=0;if(!W&&!build())return;
  const t=(now-t0)/1000,moving=!still.matches;
- if(intro){const d=Math.min(1,t/6.5),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
+ if(intro){const d=Math.min(1,t/19.5),e=1-Math.pow(1-d,3);pos=e*target;if(d>=1)intro=false;}
  else pos+=(target-pos)*(moving?0.09:1);
  const ys=curveAt(pos),x0=W*0.08,x1=W*0.92,step=W<560?12:7;
  const yv=v=>H*0.9-(v-YMIN)/(YMAX-YMIN)*H*0.78;
