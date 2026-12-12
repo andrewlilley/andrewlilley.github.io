@@ -81,6 +81,8 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:" +";color:var(--faint)}
 details[open] summary::after{content:" \2212"}
+.code{flex-basis:100%;margin:10px 0 0;padding:12px 14px;background:color-mix(in srgb,var(--rule) 35%,transparent);font:12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre;text-transform:none;tab-size:2}
+.code+.code{margin-top:8px}
 .abs{flex-basis:100%;margin:10px 0 0;color:var(--soft);font-size:16px;max-width:66ch}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* cv */
@@ -114,6 +116,7 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
           <li><a href="#research">Research</a></li>
           <li><a href="#editorials">Editorials</a></li>
           <li><a href="#notes">Notes</a></li>
+          <li><a href="#resources">Resources</a></li>
           <li><a href="#cv">CV</a></li>
         </ul>
       </div>
@@ -143,6 +146,11 @@ footer{margin:clamp(48px,7vw,80px) 0 0;padding:22px 0 40px;border-top:1px solid 
   <section id="notes" aria-labelledby="h-notes">
     <h2 id="h-notes">Practitioner&rsquo;s notes</h2>
     <div id="notelist"></div>
+  </section>
+
+  <section id="resources" aria-labelledby="h-resources">
+    <h2 id="h-resources">Resources</h2>
+    <div id="reslist"></div>
   </section>
 
   <section id="cv" aria-labelledby="h-cv">
@@ -234,6 +242,14 @@ const WRITING=[
   sum:"For decades exchange rates have been hard to link to any fundamental. Since the global financial crisis the US dollar has moved closely with global risk appetite and with US purchases of foreign bonds, measures that explained almost none of its movement before 2007. The column asks whether this reconnect is a passing feature of the post-crisis years or a lasting break.",
   links:[["Column","https://cepr.org/voxeu/columns/exchange-rate-reconnect"]]}
 ];
+/* resources: datasets and tools */
+const RESOURCES=[
+ {venue:"Dataset",
+  title:"Unemployment vintage history",url:"https://github.com/andrewlilley/aus_labour_vintages",
+  sum:"The unemployment series for Australia is heavily revised. The unemployment rate which we see today is up to 0.4% different from the one which was released at the time. This makes it difficult for researchers who need to know the information set that was available at the time. For example, if you are estimating a Taylor rule for the RBA, you want to know the unemployment rate they saw then, not the unemployment rate we see today. I have created a repository of all vintages of the ABS Labour Force release (Table 1), loadable directly into R or Python. (The file has 10 million rows, more than Excel can open, though you can download the gzipped csv file directly.)",
+  code:["# R\nv <- arrow::read_parquet(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.parquet\")\n# or\nv <- readr::read_csv(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.csv.gz\")","# Python\nimport pandas as pd\nv = pd.read_parquet(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.parquet\")"],
+  repo:"https://github.com/andrewlilley/aus_labour_vintages"}
+];
 /* practitioner's notes: copies of LinkedIn articles, one page each under notes/ */
 const NOTES=[{"y": "2026","date": "11 May 2026","title": "How will the capital gains change create winners and losers?","url": "notes/capital-gains-winners-losers.html","li": "https://www.linkedin.com/pulse/how-capital-gains-change-create-winners-losers-andrew-lilley-zxdfc/"},{"y": "2025","date": "17 February 2025","title": "The history, principle, and intricacies, of \"underlying inflation\"","url": "notes/underlying-inflation.html","li": "https://www.linkedin.com/pulse/history-principle-intricacies-underlying-inflation-andrew-lilley-i8rmc/"},{"y": "2024","date": "23 June 2024","title": "How to avoid being tricked by monthly CPI, part 2","url": "notes/monthly-cpi-part-2.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-part-2-andrew-lilley-qd6rc/"},{"y": "2024","date": "28 May 2024","title": "How to avoid being tricked by monthly CPI","url": "notes/monthly-cpi.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-andrew-lilley-1di6c/"}];
 /* external links under the role line; leave a url empty to hide that button */
@@ -267,6 +283,15 @@ document.getElementById("notelist").innerHTML=ys.map(y=>`<div class="group mono"
  <div class="meta mono"><span class="v">LinkedIn</span><span>&middot;</span><span>${esc(n.date)}</span></div>
  <h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>
  <div class="acts mono"><a href="${esc(n.url)}">Read</a><a href="${esc(n.li)}">Original</a></div></li>`).join("")}</ol>`).join("");}
+
+{document.getElementById("reslist").innerHTML=`<ol class="items">${RESOURCES.map((r,i)=>`<li class="item">
+ <div class="meta mono"><span class="v">${esc(r.venue)}</span></div>
+ <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+ <div class="acts mono">
+  <details id="r-${i}"><summary>Summary</summary><p class="abs">${esc(r.sum)}</p></details>
+  <details id="ru-${i}"><summary>Use</summary>${r.code.map(c=>`<pre class="code"><code>${esc(c)}</code></pre>`).join("")}</details>
+  <a href="${esc(r.repo)}" target="_blank" rel="noopener">Github repo</a>
+ </div></li>`).join("")}</ol>`;}
 
 /* Australian yield curve, monthly, Nov 2016 to Oct 2026.
    Source: AOFM term premium estimates (OLS decomposition), model-fitted zero-coupon
