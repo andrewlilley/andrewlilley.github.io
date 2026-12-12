@@ -81,8 +81,15 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:" +";color:var(--faint)}
 details[open] summary::after{content:" \2212"}
-.code{flex-basis:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:10px 0 0;padding:12px 14px;background:color-mix(in srgb,var(--rule) 35%,transparent);font:12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre;text-transform:none;tab-size:2}
-.code+.code{margin-top:8px}
+.usebox{margin-top:12px}
+.codebox{min-width:0;max-width:100%;position:relative}
+.codebox+.codebox{margin-top:8px}
+.copy{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--rule);border-radius:6px;background:light-dark(#f4efe5,#1f1d19);color:var(--soft);cursor:pointer;opacity:.85}
+.copy:hover,.copy:focus-visible{opacity:1;color:var(--ink);border-color:var(--soft)}
+.copy svg{width:16px;height:16px}
+.copy .ok{display:none}
+.copy.done .ok{display:block}.copy.done .cp{display:none}
+.code{width:100%;box-sizing:border-box;margin:0;padding:12px 48px 12px 14px;background:color-mix(in srgb,var(--rule) 35%,transparent);font:12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre;text-transform:none;tab-size:2}
 .abs{flex-basis:100%;margin:10px 0 0;color:var(--soft);font-size:16px;max-width:66ch}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* cv */
@@ -248,7 +255,11 @@ const RESOURCES=[
   title:"Unemployment vintage history",url:"https://github.com/andrewlilley/aus_labour_vintages",
   sum:"The unemployment series for Australia is heavily revised. The unemployment rate which we see today is up to 0.4% different from the one which was released at the time. This makes it difficult for researchers who need to know the information set that was available at the time. For example, if you are estimating a Taylor rule for the RBA, you want to know the unemployment rate they saw then, not the unemployment rate we see today. I have created a repository of all vintages of the ABS Labour Force release (Table 1), loadable directly into R or Python. (The file has 10 million rows, more than Excel can open, though you can download the gzipped csv file directly.)",
   code:["# R\nv <- arrow::read_parquet(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.parquet\")\n# or\nv <- readr::read_csv(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.csv.gz\")","# Python\nimport pandas as pd\nv = pd.read_parquet(\"https://github.com/andrewlilley/aus_labour_vintages/releases/latest/download/abs_6202001_vintages.parquet\")"],
-  repo:"https://github.com/andrewlilley/aus_labour_vintages"}
+  repo:"https://github.com/andrewlilley/aus_labour_vintages"},
+ {venue:"Code",
+  title:"Superannuation balances",url:"https://gist.github.com/andrewlilley/6a311382a64d367d2b80768f079a04dc",
+  sum:"Superannuation is the most important investment vehicle in Australia, though public data on large superannuation balances is lacking. The public data which is available bins superannuation balances up to $2m, and then buckets all accounts above that in one group (though they span up to over $500m). This gap makes it hard to estimate the effects of policies (such as the new tax arrangement on balances over $3m). But the ATO have released the total number of accounts with balances over $2m and the average balance of these accounts. This is sufficient to estimate the distribution of individual balances under the assumption that it follows a pareto distribution. Since the Treasurer has - on occasion over the years - quoted the number of superannuation accounts with balances over varying cutoffs, we can verify that our simulated distribution is accurate. I provide the necessary code to produce the distribution of large balances in some short lines of code.",
+  repo:"https://gist.github.com/andrewlilley/6a311382a64d367d2b80768f079a04dc",repoLabel:"Gist"}
 ];
 /* practitioner's notes: copies of LinkedIn articles, one page each under notes/ */
 const NOTES=[{"y": "2026","date": "11 May 2026","title": "How will the capital gains change create winners and losers?","url": "notes/capital-gains-winners-losers.html","li": "https://www.linkedin.com/pulse/how-capital-gains-change-create-winners-losers-andrew-lilley-zxdfc/"},{"y": "2025","date": "17 February 2025","title": "The history, principle, and intricacies, of \"underlying inflation\"","url": "notes/underlying-inflation.html","li": "https://www.linkedin.com/pulse/history-principle-intricacies-underlying-inflation-andrew-lilley-i8rmc/"},{"y": "2024","date": "23 June 2024","title": "How to avoid being tricked by monthly CPI, part 2","url": "notes/monthly-cpi-part-2.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-part-2-andrew-lilley-qd6rc/"},{"y": "2024","date": "28 May 2024","title": "How to avoid being tricked by monthly CPI","url": "notes/monthly-cpi.html","li": "https://www.linkedin.com/pulse/how-avoid-being-tricked-monthly-cpi-andrew-lilley-1di6c/"}];
@@ -289,9 +300,18 @@ document.getElementById("notelist").innerHTML=ys.map(y=>`<div class="group mono"
  <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
  <div class="acts mono">
   <details id="r-${i}"><summary>Summary</summary><p class="abs">${esc(r.sum)}</p></details>
-  <details id="ru-${i}"><summary>Use</summary>${r.code.map(c=>`<pre class="code"><code>${esc(c)}</code></pre>`).join("")}</details>
-  <a href="${esc(r.repo)}" target="_blank" rel="noopener">Github repo</a>
- </div></li>`).join("")}</ol>`;}
+  ${r.code?`<details id="ru-${i}" class="use"><summary>Use</summary></details>`:""}
+  <a href="${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.repoLabel||"Github repo")}</a>
+ </div>
+ <div class="usebox" id="ub-${i}" hidden>${(r.code||[]).map(c=>`<div class="codebox"><pre class="code"><code>${esc(c)}</code></pre><button type="button" class="copy" aria-label="Copy to clipboard" title="Copy to clipboard"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></button></div>`).join("")}</div></li>`).join("")}</ol>`;}
+document.querySelectorAll("#reslist details.use").forEach(d=>d.addEventListener("toggle",()=>{document.getElementById("ub-"+d.id.slice(3)).hidden=!d.open}));
+document.getElementById("reslist").addEventListener("click",e=>{
+ const b=e.target.closest(".copy");if(!b)return;
+ const t=b.parentElement.querySelector("code").textContent;
+ const ok=()=>{b.classList.add("done");b.setAttribute("aria-label","Copied");clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("done");b.setAttribute("aria-label","Copy to clipboard")},1600)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>{});
+ else{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(_){}a.remove();}
+});
 
 /* Australian yield curve, monthly, Nov 2016 to Oct 2026.
    Source: AOFM term premium estimates (OLS decomposition), model-fitted zero-coupon
