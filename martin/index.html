@@ -116,7 +116,6 @@ footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);colo
 <p class="warn" id="warn" role="status" hidden></p>
 <p class="hint">Difference from baseline. Shaded quarters are the ones you set. Click a chart for its numbers.</p>
 <div class="grid" id="grid"></div>
-<p style="margin-top:26px"><button id="csv">Download all responses (CSV)</button></p>
 
 <section class="notes">
 <h2>About the model</h2>
@@ -295,11 +294,6 @@ $("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
 $("prev").onclick=()=>show((open+OUT.length-1)%OUT.length,pin);
 $("next").onclick=()=>show((open+1)%OUT.length,pin);
 $("dlg").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pin=Math.max(0,Math.min(st.H-1,pin+d));mark(pin,true)}};
-$("csv").onclick=()=>{if(!res)return;
- const L=[["quarter","shock_"+st.v,...OUT.map(o=>o[0]+"_"+{yoy:"yearended_ppt",pct:"pct",ppt:"ppt"}[o[2]])]];
- for(let q=0;q<st.H;q++)L.push([q+1,st.path[q]??"endogenous",...irfs.map(a=>a[q].toFixed(6))]);
- const a=document.createElement("a"),u=URL.createObjectURL(new Blob([L.map(r=>r.join(",")).join("\n")+"\n"],{type:"text/csv"}));
- a.href=u;a.download=`martin_${st.v}_${st.model}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)};
 // comparison charts: published RBA responses against both versions of this model
 const FX=[-10,-10,-10,-10],HM=[.122,.25,.487,.657,.75,.75,.987,1],HN=[.114,.363,.636,.75,.85,.95,1,1.05,1.05,1.05,1.05,1.05];
 const VS=[
