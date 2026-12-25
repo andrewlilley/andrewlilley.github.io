@@ -1,4 +1,17 @@
 // Dynamic Gauss-Seidel solver for MARTIN: a JavaScript port of R/solver.R in martin-r.
+// RBA tuning: three coefficients moved so the cash rate responses track the RBA's
+// published MARTIN results (Bulletin April 2025; RDP 2026-07; RDP 2019-07), plus a pull of the
+// unemployment rate back to trend that the estimated model only switches on in 2031.
+// Each term is (tuned - estimated) for one equation, applied to deviations from
+// baseline, so the baseline itself is unchanged.
+const TUNE={
+  // persistence of trimmed mean inflation: 0.234 -> 0.62
+  PTM:(S,t)=>(.62-.233900496766589)*(Math.log(S.PTM[t-1]/S.PTM[t-2])-S.PI_E[t-1]/400),
+  // persistence of changes in unemployment: about -0.11 (varies) -> 0.74;
+  // immediate response to GDP growth: -19.1 -> -5.7
+  LUR:(S,t)=>(.74-S.LOKLAG[t])*(S.LUR[t-1]-S.LUR[t-2])+(19.1394124164534-5.7)*(Math.log(S.Y[t]/S.Y[t-2])/2-S.TY[t])
+    -.025*(1-S.LUR_DUM[t])*(S.LUR[t-1]-S.TLUR[t-1])
+};
 function makeEngine(M){
   const N=M.n,vars=M.eqs.map(e=>e.v);
   const full=x=>Array.isArray(x)?Float64Array.from(x):new Float64Array(N).fill(x);
@@ -8,7 +21,7 @@ function makeEngine(M){
   const qi=(y,q)=>(y-M.start[0])*4+(q-M.start[1]);
   const clone=d=>{const o={};for(const k in d)o[k]=d[k].slice();return o};
   // hold: {VAR: Uint8Array(N)}, 1 = keep the value already in d for that quarter
-  function solve(d0,from,to,hold={},tol=1e-10,maxIter=1000){
+  function solve(d0,from,to,hold={},tb=null,tol=1e-10,maxIter=1000){
     const S=clone(d0);let converged=true;
     for(let t=from;t<=to;t++){
       let delta=1;
@@ -16,7 +29,7 @@ function makeEngine(M){
         delta=0;
         for(const e of M.eqs){
           const h=hold[e.v];if(h&&h[t])continue;
-          const x=S[e.v],a=af[e.v],r=e.f(S,t)+(a?a[t]:0);let y;
+          const x=S[e.v],a=af[e.v],k=tb&&TUNE[e.v],r=e.f(S,t)+(a?a[t]:0)+(k?k(S,t)-k(tb,t):0);let y;
           switch(e.k){
             case"dlog":y=x[t-1]*Math.exp(r);break;
             case"d":y=x[t-1]+r;break;
@@ -41,7 +54,8 @@ function makeEngine(M){
   // r* and public demand are held at baseline, as in martin-r's validated IRFs
   const HELD=["RSTAR","GC","GI"];
   // path[i]: deviation in quarter i (points or %), or null = endogenous
-  function run({v,unit,path,t0,H}){
+  // tuned: apply TUNE; otherwise the model exactly as estimated in martin-r
+  function run({v,unit,path,t0,H,tuned=false}){
     const b=baseline(t0,H),d=clone(b),hold={};
     for(const h of HELD)hold[h]=new Uint8Array(N).fill(1);
     if(!hold[v])hold[v]=new Uint8Array(N);
@@ -50,7 +64,7 @@ function makeEngine(M){
       const t=t0+i;hold[v][t]=1;
       d[v][t]=unit==="ppt"?b[v][t]+x:b[v][t]*(1+x/100);
     });
-    const r=solve(d,t0,t0+H,hold);
+    const r=solve(d,t0,t0+H,hold,tuned?b:null);
     return{b,s:r.S,converged:r.converged,t0,H,hold};
   }
   const yoy=(x,t)=>(x[t]/x[t-4]-1)*100;
