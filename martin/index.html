@@ -106,7 +106,7 @@ footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);colo
   <div><label for="dur">For (quarters)</label><input id="dur" type="number" min="1" max="20"></div>
   <div><label for="H">Show</label><select id="H"><option value="12">12 quarters</option><option value="20">20 quarters</option><option value="40">40 quarters</option></select></div>
   <div><label for="start">Shock starts</label><select id="start"><option value="2035">2035 Q1, long-run baseline</option><option value="2019">2019 Q1, historical baseline</option></select></div>
-  <div><label for="model">Model version</label><select id="model"><option value="tuned">Tuned to the RBA&rsquo;s MARTIN</option><option value="est">As estimated</option></select></div>
+  <div><label for="model">Model version</label><select id="model"><option value="tuned">Tuned to the RBA&rsquo;s MARTIN</option><option value="est">As estimated (2019 paper)</option></select></div>
  </div>
  <div class="pathhead mono"><span id="pathl"></span><span>Blank = endogenous</span></div>
  <div class="path" id="path"></div>
@@ -123,7 +123,7 @@ footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);colo
 <p>This is my R port of MARTIN, the model described in <a href="https://www.rba.gov.au/publications/rdp/2019/2019-07.html">RBA Research Discussion Paper 2019-07</a>. It has 154 equations, estimated on data to early 2021. It is not the RBA&rsquo;s own version and the results are not RBA estimates. A lion&rsquo;s share of credit for effort goes to <a href="https://github.com/DavidAStephan/MARTIN">David Stephan&rsquo;s open-source recreation</a> which painstakingly listed the data sources for the paper and which parts required simplifications.</p>
 <p><b>What a shock does.</b> In each quarter you fill in, the variable is fixed at its baseline plus your number. In each blank quarter the model&rsquo;s own equation sets it. For the cash rate that equation is a Taylor-type rule, so the RBA responds to inflation and unemployment. Expectations are backward looking: nobody in the model anticipates your path.</p>
 <p><b>What is held fixed.</b> Public consumption, public investment and the neutral interest rate stay at baseline unless you shock them.</p>
-<p><b>Two versions.</b> &ldquo;As estimated&rdquo; is the R model unchanged. &ldquo;Tuned&rdquo; changes two of its equations so that a cash rate shock behaves more like the RBA&rsquo;s own published MARTIN results. Trimmed mean inflation is more persistent (0.62, estimated at 0.23). Changes in unemployment are more persistent (0.74, about &minus;0.11 in the estimated model after COVID) and respond less at first to GDP growth (&minus;5.7, estimated at &minus;19.1). Unemployment is also pulled back to trend from the start, which the estimated model only does from 2031. The tuned numbers were chosen to fit the RBA&rsquo;s results. They are not estimates from the data and not the RBA&rsquo;s coefficients.</p>
+<p><b>Two versions.</b> &ldquo;As estimated (2019 paper)&rdquo; is the R model unchanged: the 2019 paper&rsquo;s equations, with coefficients estimated in my R port rather than taken from the RBA. &ldquo;Tuned&rdquo; changes two of its equations so that a cash rate shock behaves more like the RBA&rsquo;s own published MARTIN results. Trimmed mean inflation is more persistent (0.62, estimated at 0.23). Changes in unemployment are more persistent (0.74, about &minus;0.11 in the estimated model after COVID) and respond less at first to GDP growth (&minus;5.7, estimated at &minus;19.1). Unemployment is also pulled back to trend from the start, which the estimated model only does from 2031. The tuned numbers were chosen to fit the RBA&rsquo;s results. They are not estimates from the data and not the RBA&rsquo;s coefficients.</p>
 <p><b>Start date.</b> The model is not linear, so the starting point matters, most of all for unemployment in the estimated version. The 2019 baseline runs through COVID with the cash rate at its 0.1% floor, which stops the rule from cutting. The 2035 baseline is well clear of the floor.</p>
 </section>
 <section class="vs" id="vs">
@@ -139,7 +139,7 @@ footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);colo
 <p>RBA results are from the <a href="https://www.rba.gov.au/publications/rdp/2019/2019-07.html">2019 paper</a>, so they describe an older MARTIN.</p>
 <div class="grid" data-g="fx"></div>
 <h3>Reading the gaps</h3>
-<p><b>Where the tuning falls short.</b> It makes the inflation response to an exchange rate shock too big, so &ldquo;As estimated&rdquo; is closer to the 2019 paper for that. It also swings back too far in later quarters: after the exchange rate falls, GDP drops below baseline and unemployment rises above it by more than in the RBA&rsquo;s results. After a rate rise, GDP falls slightly too much and then weakens again after about three years. Other shocks have not been checked against the RBA.</p>
+<p><b>Where the tuning falls short.</b> It makes the inflation response to an exchange rate shock too big, so &ldquo;As estimated (2019 paper)&rdquo; is closer to the 2019 paper for that. It also swings back too far in later quarters: after the exchange rate falls, GDP drops below baseline and unemployment rises above it by more than in the RBA&rsquo;s results. After a rate rise, GDP falls slightly too much and then weakens again after about three years. Other shocks have not been checked against the RBA.</p>
 <p><b>Why it is closer to today&rsquo;s MARTIN than to the 2019 paper.</b> The main reason is bond yields. In the 2019 paper they responded slowly to the cash rate, so a rate rise moved the exchange rate only gradually. Here they move one for one straight away, which gives a large and immediate appreciation: about 5% for a 100 basis point rise lasting four quarters, against 1.4% in the paper. The Bulletin says yields in MARTIN now respond to the cash rate in the same quarter.</p>
 </section>
 <footer class="mono">Views are my own.</footer>
@@ -312,7 +312,7 @@ const VS=[
  ["fx","GDP","Y","pct","RTWI","pct",FX,2035,[0.07,0.725,0.959,1.027,1.124,1.028,0.857,0.667,0.474,0.302,0.16,0.054,-0.019,-0.064,-0.086,-0.091,-0.084,-0.07,-0.053,-0.035]],
  ["fx","Trimmed mean inflation","PTM","yoy","RTWI","pct",FX,2035,[0.001,0.051,0.127,0.217,0.321,0.374,0.394,0.39,0.356,0.309,0.255,0.2,0.147,0.101,0.062,0.032,0.01,-0.005,-0.013,-0.017]],
  ["fx","Unemployment rate","LUR","ppt","RTWI","pct",FX,2035,[-0.007,-0.082,-0.211,-0.325,-0.41,-0.441,-0.418,-0.361,-0.28,-0.194,-0.115,-0.048,0.002,0.036,0.055,0.062,0.061,0.052,0.041,0.027]]];
-const VN=["RBA\u2019s MARTIN","Tuned","As estimated"],runs={};
+const VN=["RBA\u2019s MARTIN","Tuned","As estimated (2019 paper)"],runs={};
 const vrun=(v,unit,path,y,tuned)=>runs[[v,path,y,tuned]]??=E.run({v,unit,path,t0:E.qi(y,1),H:20,tuned});
 const vcards=[];
 function buildVs(){
