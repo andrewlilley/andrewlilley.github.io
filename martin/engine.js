@@ -1,15 +1,18 @@
 // Dynamic Gauss-Seidel solver for MARTIN: a JavaScript port of R/solver.R in martin-r.
-// RBA tuning: three coefficients moved so the cash rate responses track the RBA's
-// published MARTIN results (Bulletin April 2025; RDP 2026-07; RDP 2019-07), plus a pull of the
+// RBA tuning: the exchange rate's response to interest rates cut by 20% (a judgement),
+// then three coefficients refitted so the cash rate responses track the RBA's
+// published MARTIN results (Bulletin April 2025; RDP 2026-07), plus a pull of the
 // unemployment rate back to trend that the estimated model only switches on in 2031.
 // Each term is (tuned - estimated) for one equation, applied to deviations from
 // baseline, so the baseline itself is unchanged.
 const TUNE={
-  // persistence of trimmed mean inflation: 0.234 -> 0.62
-  PTM:(S,t)=>(.62-.233900496766589)*(Math.log(S.PTM[t-1]/S.PTM[t-2])-S.PI_E[t-1]/400),
-  // persistence of changes in unemployment: about -0.11 (varies) -> 0.74;
-  // immediate response to GDP growth: -19.1 -> -5.7
-  LUR:(S,t)=>(.74-S.LOKLAG[t])*(S.LUR[t-1]-S.LUR[t-2])+(19.1394124164534-5.7)*(Math.log(S.Y[t]/S.Y[t-2])/2-S.TY[t])
+  // 20% off the immediate and lagged effects of the two-year yield gap
+  RTWI:(S,t)=>.2*(.05*(S.WR2SP[t]-S.WR2SP[t-1])+.035*.215630801378328*S.WR2SP[t-1]),
+  // persistence of trimmed mean inflation: 0.234 -> 0.67
+  PTM:(S,t)=>(.67-.233900496766589)*(Math.log(S.PTM[t-1]/S.PTM[t-2])-S.PI_E[t-1]/400),
+  // persistence of changes in unemployment: about -0.11 (varies) -> 0.71;
+  // immediate response to GDP growth: -19.1 -> -7.6
+  LUR:(S,t)=>(.71-S.LOKLAG[t])*(S.LUR[t-1]-S.LUR[t-2])+(19.1394124164534-7.6)*(Math.log(S.Y[t]/S.Y[t-2])/2-S.TY[t])
     -.025*(1-S.LUR_DUM[t])*(S.LUR[t-1]-S.TLUR[t-1])
 };
 function makeEngine(M){
