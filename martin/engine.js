@@ -1,22 +1,23 @@
 // Dynamic Gauss-Seidel solver for MARTIN: a JavaScript port of R/solver.R in martin-r.
-// RBA tuning: the exchange rate's response to interest rates cut by 20% (a judgement),
-// then five coefficients refitted to the RBA's published MARTIN
-// results: 70% weight on cash rate shocks (Bulletin April 2025; RDP 2026-07) and 30%
-// on the exchange rate shock (RDP 2019-07), plus a pull of the
-// unemployment rate back to trend that the estimated model only switches on in 2031.
+// Tuning: the exchange rate's response to interest rates is cut by 20% (a judgement).
+// Four inflation and unemployment coefficients are then set to match the inflation
+// response in Hauser (March 2025, Graph 17) and to give at least +0.55ppt on inflation
+// after a 10% fall in the exchange rate (a judgement; RDP 2019-07 has 0.39), starting from
+// a weighted fit to the RBA's published responses (Bulletin April 2025; RDP 2026-07;
+// RDP 2019-07). Unemployment is also pulled back to trend from the start, which the
+// estimated model only switches on in 2031.
 // Each term is (tuned - estimated) for one equation, applied to deviations from
 // baseline, so the baseline itself is unchanged.
 const TUNE={
   // 20% off the immediate and lagged effects of the two-year yield gap
   RTWI:(S,t)=>.2*(.05*(S.WR2SP[t]-S.WR2SP[t-1])+.035*.215630801378328*S.WR2SP[t-1]),
   // persistence of trimmed mean inflation: 0.234 -> 0.56;
-  // pull back to the level implied by costs: -0.0325 -> -0.0153; unemployment gap: -0.00077 -> -0.00106
+  // pull back to the level implied by costs: -0.0325 -> -0.0245; unemployment gap: -0.00077 -> -0.00135
   PTM:(S,t)=>(.56-.233900496766589)*(Math.log(S.PTM[t-1]/S.PTM[t-2])-S.PI_E[t-1]/400)
-    +(.03245049482545-.0153)*(Math.log(S.PEX[t-1])-.775168755391828*Math.log(S.NULCBS[t-1])-(1-.775168755391828)*Math.log(S.PMCG[t-1]))
-    +(.00076769965398355-.00106)*S.LURGAP[t],
-  // persistence of changes in unemployment: about -0.11 (varies) -> 0.53;
-  // immediate response to GDP growth: -19.1 -> -12.2
-  LUR:(S,t)=>(.53-S.LOKLAG[t])*(S.LUR[t-1]-S.LUR[t-2])+(19.1394124164534-12.2)*(Math.log(S.Y[t]/S.Y[t-2])/2-S.TY[t])
+    +(.03245049482545-.0245)*(Math.log(S.PEX[t-1])-.775168755391828*Math.log(S.NULCBS[t-1])-(1-.775168755391828)*Math.log(S.PMCG[t-1]))
+    +(.00076769965398355-.00135)*S.LURGAP[t],
+  // persistence of changes in unemployment: about -0.11 (varies) -> 0.26
+  LUR:(S,t)=>(.26-S.LOKLAG[t])*(S.LUR[t-1]-S.LUR[t-2])
     -.025*(1-S.LUR_DUM[t])*(S.LUR[t-1]-S.TLUR[t-1])
 };
 function makeEngine(M){
