@@ -72,7 +72,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .vcard b{display:block;font:500 17px/1.3 "Newsreader",Georgia,serif}.vcard .u{color:var(--soft);font-size:12px}
 .vcard svg{cursor:crosshair;margin-top:6px}
 .keys{display:grid;grid-template-columns:20px 1fr auto;gap:0 8px;align-items:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
-.keys .q{grid-column:1/-1;color:var(--soft)}.keys svg{margin:0;width:20px}
+.keys .q{grid-column:1/-1;color:var(--soft)}.keys svg{margin:0;width:20px}.keys .n{white-space:nowrap}
 .k0{--c:var(--ink)}.k1{--c:var(--acc)}.k2{--c:var(--est)}
 .vl{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.k2 .vl,.vl.k2{stroke-dasharray:5 4}
 .vd{fill:var(--c);stroke:var(--bg);stroke-width:2}
@@ -312,12 +312,13 @@ const VS=[
  ["fx","GDP","Y","pct","RTWI","pct",FX,2035,[0.07,0.725,0.959,1.027,1.124,1.028,0.857,0.667,0.474,0.302,0.16,0.054,-0.019,-0.064,-0.086,-0.091,-0.084,-0.07,-0.053,-0.035]],
  ["fx","Trimmed mean inflation","PTM","yoy","RTWI","pct",FX,2035,[0.001,0.051,0.127,0.217,0.321,0.374,0.394,0.39,0.356,0.309,0.255,0.2,0.147,0.101,0.062,0.032,0.01,-0.005,-0.013,-0.017]],
  ["fx","Unemployment rate","LUR","ppt","RTWI","pct",FX,2035,[-0.007,-0.082,-0.211,-0.325,-0.41,-0.441,-0.418,-0.361,-0.28,-0.194,-0.115,-0.048,0.002,0.036,0.055,0.062,0.061,0.052,0.041,0.027]]];
-const VN=["RBA\u2019s MARTIN","Tuned","As estimated (2019 paper)"],runs={};
+// the exchange rate charts use the 2019 paper; every other RBA line is from 2025 or 2026
+const names=g=>[`RBA\u2019s MARTIN (${g==="fx"?"2019 paper":"2025/26 publications"})`,"Tuned","As estimated (2019 paper)"],runs={};
 const vrun=(v,unit,path,y,tuned)=>runs[[v,path,y,tuned]]??=E.run({v,unit,path,t0:E.qi(y,1),H:20,tuned});
 const vcards=[];
 function buildVs(){
  for(const[g,name,k,m,v,unit,path,y,rba]of VS){
-  const n=rba.length,L=[rba,...[true,false].map(t=>E.irf(vrun(v,unit,path,y,t),k,m).slice(0,n))];
+  const VN=names(g),n=rba.length,L=[rba,...[true,false].map(t=>E.irf(vrun(v,unit,path,y,t),k,m).slice(0,n))];
   const lab=q=>g==="h"?["Mar","Jun","Sep","Dec"][q%4]+" "+(2025+(q>>2)):"Q"+(q+1);
   const c=document.createElement("div");c.className="vcard";
   c.innerHTML=`<b>${name}</b><span class="mono u">${UNIT[m]}</span><div class="keys mono"><span class="q"></span>${VN.map((x,i)=>`<svg class="k${i}" height="10" viewBox="0 0 20 10" aria-hidden="true"><path class="vl" d="M0 5H20"/></svg><span>${x}</span><span class="n"></span>`).join("")}</div><svg class="plot" height="180" tabindex="0" role="slider" aria-label="${name}: quarter" aria-valuemin="1" aria-valuemax="${n}"></svg>`;
