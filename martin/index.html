@@ -16,7 +16,8 @@
 --soft:light-dark(#5f5a50,#aaa294);
 --rule:light-dark(#d6cfc1,#36322a);
 --field:light-dark(#f9f6ef,#1f1c16);
---acc:light-dark(#a6452b,#e08a6c)}
+--acc:light-dark(#a6452b,#e08a6c);
+--est:light-dark(#257de0,#338ced)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
@@ -63,7 +64,18 @@ svg text{font:11px "IBM Plex Mono",ui-monospace,Menlo,monospace;fill:var(--soft)
 dialog{width:min(940px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
 .dlg{padding:18px clamp(14px,3vw,28px) 24px}
-.cmp{overflow-x:auto;margin:0 0 1em}.cmp table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9em}.cmp th,.cmp td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}.cmp td{white-space:nowrap}.cmp th:first-child{text-align:left}.cmp thead th{font-weight:600}
+.vs{margin:44px 0 0;border-top:1px solid var(--rule);padding-top:20px}
+.vs h2{font:400 32px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.vs h3{font:500 19px/1.3 "Newsreader",Georgia,serif;margin:34px 0 4px}
+.vs p{max-width:74ch;margin:0 0 .9em}
+.vcard{border-top:1px solid var(--rule);padding-top:10px}
+.vcard b{display:block;font:500 17px/1.3 "Newsreader",Georgia,serif}.vcard .u{color:var(--soft);font-size:12px}
+.vcard svg{cursor:crosshair;margin-top:6px}
+.keys{display:grid;grid-template-columns:20px 1fr auto;gap:0 8px;align-items:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.keys .q{grid-column:1/-1;color:var(--soft)}.keys svg{margin:0;width:20px}
+.k0{--c:var(--ink)}.k1{--c:var(--acc)}.k2{--c:var(--est)}
+.vl{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.k2 .vl,.vl.k2{stroke-dasharray:5 4}
+.vd{fill:var(--c);stroke:var(--bg);stroke-width:2}
 .dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .dtop h2{font:400 clamp(28px,4vw,38px)/1.05 "Instrument Serif",Georgia,serif;margin:0}
 .dtop div:last-child{display:flex;gap:6px;flex:none}
@@ -113,20 +125,21 @@ footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);colo
 <p><b>What is held fixed.</b> Public consumption, public investment and the neutral interest rate stay at baseline unless you shock them.</p>
 <p><b>Two versions.</b> &ldquo;As estimated&rdquo; is the R model unchanged. &ldquo;Tuned&rdquo; changes two of its equations so that a cash rate shock behaves more like the RBA&rsquo;s own published MARTIN results. Trimmed mean inflation is more persistent (0.62, estimated at 0.23). Changes in unemployment are more persistent (0.74, about &minus;0.11 in the estimated model after COVID) and respond less at first to GDP growth (&minus;5.7, estimated at &minus;19.1). Unemployment is also pulled back to trend from the start, which the estimated model only does from 2031. The tuned numbers were chosen to fit the RBA&rsquo;s results. They are not estimates from the data and not the RBA&rsquo;s coefficients.</p>
 <p><b>Start date.</b> The model is not linear, so the starting point matters, most of all for unemployment in the estimated version. The 2019 baseline runs through COVID with the cash rate at its 0.1% floor, which stops the rule from cutting. The 2035 baseline is well clear of the floor.</p>
-<p><b>How close it is to the RBA&rsquo;s model.</b> Largest responses, with the quarter in brackets. Inflation is year-ended trimmed mean, and inflation, GDP growth and unemployment are in percentage points.</p>
-<div class="cmp" tabindex="0" role="region" aria-label="Comparison with RBA results"><table><thead><tr><th>Shock and response</th><th>RBA&rsquo;s MARTIN</th><th>Tuned</th><th>As estimated</th></tr></thead><tbody>
-<tr><th>100bp for one quarter: GDP</th><td>&minus;0.46% (Q3)</td><td>&minus;0.50% (Q3)</td><td>&minus;0.47% (Q3)</td></tr>
-<tr><th>100bp for one quarter: inflation</th><td>&minus;0.11 (Q6)</td><td>&minus;0.12 (Q6)</td><td>&minus;0.08 (Q5)</td></tr>
-<tr><th>100bp for one quarter: unemployment</th><td>+0.13 (Q7&ndash;8)</td><td>+0.13 (Q6)</td><td>+0.10 (Q4)</td></tr>
-<tr><th>Hauser, March 2025: inflation, Dec 2026</th><td>&minus;0.21</td><td>&minus;0.18</td><td>&minus;0.13</td></tr>
-<tr><th>Hauser, Nov 2025: GDP growth, Dec 2026</th><td>&minus;0.78</td><td>&minus;0.82</td><td>&minus;0.82</td></tr>
-<tr><th>Hauser, Nov 2025: GDP growth, Dec 2027</th><td>&minus;0.86</td><td>&minus;0.79</td><td>&minus;0.72</td></tr>
-<tr><th>2019 paper, exchange rate &minus;10%: GDP</th><td>+1.12% (Q5)</td><td>+0.81% (Q4)</td><td>+0.80% (Q4)</td></tr>
-<tr><th>2019 paper, exchange rate &minus;10%: inflation</th><td>+0.39 (Q7)</td><td>+0.57 (Q8)</td><td>+0.34 (Q6)</td></tr>
-<tr><th>2019 paper, exchange rate &minus;10%: unemployment</th><td>&minus;0.44 (Q6)</td><td>&minus;0.27 (Q7)</td><td>&minus;0.19 (Q5)</td></tr>
-</tbody></table></div>
-<p>The one-quarter results are from the <a href="https://www.rba.gov.au/publications/bulletin/2025/apr/monetary-policy-transmission-through-the-lens-of-the-rbas-models.html">April 2025 Bulletin</a>, with unemployment from <a href="https://www.rba.gov.au/publications/rdp/2026/2026-07.html">RDP 2026-07</a>. The Hauser rows are from Andrew Hauser&rsquo;s speeches of <a href="https://www.rba.gov.au/speeches/2025/sp-dg-2025-03-05.html">March 2025</a> (Graph 17) and <a href="https://www.rba.gov.au/speeches/2025/sp-dg-2025-11-10.html">November 2025</a> (Graph 5). They show the effect of holding the cash rate at 4.35% instead of cutting it by about 100 basis points by the end of 2026. I read those figures off the charts, and filled in part of the November cash rate path. The March chart shades a range between two RBA models without saying which edge is which; I take the smaller response as MARTIN. The speeches were not part of the fit, so they are a check on it.</p>
-<p><b>Where the tuning falls short.</b> It makes the inflation response to an exchange rate shock too big, so &ldquo;As estimated&rdquo; is closer to the 2019 paper for that. GDP still falls slightly too much after a rate rise and recovers too slowly. Other shocks have not been checked against the RBA.</p>
+</section>
+<section class="vs" id="vs">
+<h2>Compared with the RBA&rsquo;s MARTIN</h2>
+<p>Each chart shows the RBA&rsquo;s published MARTIN response next to both versions of this model, given the same shock. These charts do not change with the settings at the top of the page. Move along a chart to read each quarter, or click to keep one.</p>
+<h3>Cash rate up 100 basis points for one quarter</h3>
+<p>After the first quarter each model&rsquo;s own policy rule sets the cash rate. RBA results are from the <a href="https://www.rba.gov.au/publications/bulletin/2025/apr/monetary-policy-transmission-through-the-lens-of-the-rbas-models.html">April 2025 Bulletin</a>, with unemployment from <a href="https://www.rba.gov.au/publications/rdp/2026/2026-07.html">RDP 2026-07</a>. The timing of the RBA&rsquo;s unemployment line could be one quarter later than drawn, because its data file is ambiguous.</p>
+<div class="grid" data-g="cr"></div>
+<h3>Holding the cash rate at 4.35% instead of cutting it</h3>
+<p>From Andrew Hauser&rsquo;s speeches of <a href="https://www.rba.gov.au/speeches/2025/sp-dg-2025-03-05.html">March 2025</a> (Graph 17, inflation) and <a href="https://www.rba.gov.au/speeches/2025/sp-dg-2025-11-10.html">November 2025</a> (Graph 5, GDP growth). The cuts reach about 100 basis points by the end of 2026. I read the RBA lines off the charts, and filled in part of the November cash rate path. The March chart shades a range between two RBA models without saying which edge is which; I take the smaller response as MARTIN. The speeches were not part of the fit, so they are a check on it.</p>
+<div class="grid" data-g="h"></div>
+<h3>Real exchange rate down 10% for four quarters</h3>
+<p>RBA results are from the <a href="https://www.rba.gov.au/publications/rdp/2019/2019-07.html">2019 paper</a>, so they describe an older MARTIN.</p>
+<div class="grid" data-g="fx"></div>
+<h3>Reading the gaps</h3>
+<p><b>Where the tuning falls short.</b> It makes the inflation response to an exchange rate shock too big, so &ldquo;As estimated&rdquo; is closer to the 2019 paper for that. It also swings back too far in later quarters: after the exchange rate falls, GDP drops below baseline and unemployment rises above it by more than in the RBA&rsquo;s results. After a rate rise, GDP falls slightly too much and then weakens again after about three years. Other shocks have not been checked against the RBA.</p>
 <p><b>Why it is closer to today&rsquo;s MARTIN than to the 2019 paper.</b> The main reason is bond yields. In the 2019 paper they responded slowly to the cash rate, so a rate rise moved the exchange rate only gradually. Here they move one for one straight away, which gives a large and immediate appreciation: about 5% for a 100 basis point rise lasting four quarters, against 1.4% in the paper. The Bulletin says yields in MARTIN now respond to the cash rate in the same quarter.</p>
 </section>
 <footer class="mono">Views are my own.</footer>
@@ -288,7 +301,49 @@ $("csv").onclick=()=>{if(!res)return;
  for(let q=0;q<st.H;q++)L.push([q+1,st.path[q]??"endogenous",...irfs.map(a=>a[q].toFixed(6))]);
  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([L.map(r=>r.join(",")).join("\n")+"\n"],{type:"text/csv"}));
  a.href=u;a.download=`martin_${st.v}_${st.model}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)};
-let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw&&res){rw=innerWidth;draw()}});
+// comparison charts: published RBA responses against both versions of this model
+const FX=[-10,-10,-10,-10],HM=[.122,.25,.487,.657,.75,.75,.987,1],HN=[.114,.363,.636,.75,.85,.95,1,1.05,1.05,1.05,1.05,1.05];
+const VS=[
+ ["cr","GDP","Y","pct","NCR","ppt",[1],2035,[-0.018,-0.291,-0.455,-0.421,-0.351,-0.255,-0.181,-0.132,-0.102,-0.082,-0.066,-0.052,-0.04,-0.031,-0.024,-0.02,-0.018,-0.018,-0.018,-0.018]],
+ ["cr","Trimmed mean inflation","PTM","yoy","NCR","ppt",[1],2035,[0,-0.011,-0.033,-0.062,-0.091,-0.107,-0.105,-0.091,-0.071,-0.051,-0.035,-0.023,-0.015,-0.009,-0.006,-0.003,-0.002,-0.001,0,0]],
+ ["cr","Unemployment rate","LUR","ppt","NCR","ppt",[1],2035,[0.0,0.016,0.046,0.078,0.108,0.124,0.126,0.118,0.103,0.084,0.066,0.047,0.031,0.017,0.006,-0.002,-0.008,-0.011,-0.013]],
+ ["h","Trimmed mean inflation","PTM","yoy","NCR","ppt",HM,2025,[0,-.001,-.008,-.025,-.055,-.098,-.152,-.211]],
+ ["h","GDP growth","Y","yoy","NCR","ppt",HN,2025,[-.004,-.046,-.155,-.324,-.5,-.65,-.75,-.78,-.826,-.86,-.867,-.864]],
+ ["fx","GDP","Y","pct","RTWI","pct",FX,2035,[0.07,0.725,0.959,1.027,1.124,1.028,0.857,0.667,0.474,0.302,0.16,0.054,-0.019,-0.064,-0.086,-0.091,-0.084,-0.07,-0.053,-0.035]],
+ ["fx","Trimmed mean inflation","PTM","yoy","RTWI","pct",FX,2035,[0.001,0.051,0.127,0.217,0.321,0.374,0.394,0.39,0.356,0.309,0.255,0.2,0.147,0.101,0.062,0.032,0.01,-0.005,-0.013,-0.017]],
+ ["fx","Unemployment rate","LUR","ppt","RTWI","pct",FX,2035,[-0.007,-0.082,-0.211,-0.325,-0.41,-0.441,-0.418,-0.361,-0.28,-0.194,-0.115,-0.048,0.002,0.036,0.055,0.062,0.061,0.052,0.041,0.027]]];
+const VN=["RBA\u2019s MARTIN","Tuned","As estimated"],runs={};
+const vrun=(v,unit,path,y,tuned)=>runs[[v,path,y,tuned]]??=E.run({v,unit,path,t0:E.qi(y,1),H:20,tuned});
+const vcards=[];
+function buildVs(){
+ for(const[g,name,k,m,v,unit,path,y,rba]of VS){
+  const n=rba.length,L=[rba,...[true,false].map(t=>E.irf(vrun(v,unit,path,y,t),k,m).slice(0,n))];
+  const lab=q=>g==="h"?["Mar","Jun","Sep","Dec"][q%4]+" "+(2025+(q>>2)):"Q"+(q+1);
+  const c=document.createElement("div");c.className="vcard";
+  c.innerHTML=`<b>${name}</b><span class="mono u">${UNIT[m]}</span><div class="keys mono"><span class="q"></span>${VN.map((x,i)=>`<svg class="k${i}" height="10" viewBox="0 0 20 10" aria-hidden="true"><path class="vl" d="M0 5H20"/></svg><span>${x}</span><span class="n"></span>`).join("")}</div><svg class="plot" height="180" tabindex="0" role="slider" aria-label="${name}: quarter" aria-valuemin="1" aria-valuemax="${n}"></svg>`;
+  document.querySelector(`[data-g=${g}]`).append(c);
+  const s=c.querySelector(".plot"),ns=c.querySelectorAll(".n"),o={s,pin:peak(rba)};
+  o.at=q=>{s._cur(q);c.querySelector(".q").textContent=lab(q);
+   L.forEach((a,i)=>ns[i].textContent=sgn(a[q])+(m==="pct"?"%":" ppt"));
+   s.setAttribute("aria-valuenow",q+1);s.setAttribute("aria-valuetext",lab(q)+": "+L.map((a,i)=>VN[i]+" "+ns[i].textContent).join(", "))};
+  o.draw=()=>{plotVs(s,L,g==="h"?q=>q%4===3?lab(q):"":q=>q===0||(q+1)%4===0?lab(q):"");o.at(o.pin)};
+  s.onpointermove=e=>o.at(s._at(e));s.onpointerleave=()=>o.at(o.pin);
+  s.onclick=e=>{o.pin=s._at(e);o.at(o.pin)};
+  s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();o.pin=Math.max(0,Math.min(n-1,o.pin+d));o.at(o.pin)}};
+  vcards.push(o);o.draw()}
+}
+function plotVs(svg,L,lab){
+ const W=svg.clientWidth||300,H=180,l=46,rr=8,t=8,b=22,n=L[0].length,all=L.flat();
+ let lo=Math.min(0,...all),hi=Math.max(0,...all);const s=step((hi-lo)/3);lo=Math.floor(lo/s+1e-9)*s;hi=Math.ceil(hi/s-1e-9)*s;
+ const X=i=>l+(W-l-rr)*i/(n-1),Y=v=>t+(H-t-b)*(hi-v)/(hi-lo),d=Math.max(0,-Math.floor(Math.log10(s)+1e-9));let h="";
+ for(let k=0;k<=Math.round((hi-lo)/s);k++){const v=lo+k*s,z=Math.abs(v)<s/1e3;h+=`<line class="${z?"zero":"gl"}" x1="${l}" x2="${W-rr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${num(z?0:v,d)}</text>`}
+ for(let q=0;q<n;q++)if(lab(q))h+=`<text x="${X(q)}" y="${H-b+16}" text-anchor="${q===n-1?"end":"middle"}">${lab(q)}</text>`;
+ h+=[2,1,0].map(i=>`<path class="vl k${i}" d="M${L[i].map((v,q)=>X(q).toFixed(1)+","+Y(v).toFixed(1)).join("L")}"/>`).join("")+`<g></g>`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=h;
+ svg._at=e=>Math.max(0,Math.min(n-1,Math.round((e.clientX-svg.getBoundingClientRect().left-l)/(W-l-rr)*(n-1))));
+ svg._cur=q=>{svg.lastChild.innerHTML=`<line class="xh" x1="${X(q)}" x2="${X(q)}" y1="${t}" y2="${H-b}"/>`+[2,1,0].map(i=>`<circle class="vd k${i}" cx="${X(q)}" cy="${Y(L[i][q])}" r="4.5"/>`).join("")};
+}
+let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw&&res){rw=innerWidth;draw();vcards.forEach(o=>o.draw())}});
 
 const h=new URLSearchParams(location.hash.slice(1));
 if(SHOCKS.some(s=>s[0]===h.get("v"))){st.v=h.get("v");fill(spec()[3],spec()[4]);
@@ -300,6 +355,8 @@ if(SHOCKS.some(s=>s[0]===h.get("v"))){st.v=h.get("v");fill(spec()[3],spec()[4]);
  st.cells=Math.max(8,st.path.length)}
 $("v").value=st.v;$("H").value=st.H;$("start").value=st.start;$("model").value=st.model;
 cells();quick();solve();
+// after the main charts have painted
+setTimeout(buildVs,50);
 }
 </script>
 </body>
