@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARTIN, interactive · Andrew Lilley</title>
+<meta name="description" content="Shock the cash rate, the exchange rate or other variables in MARTIN, the Reserve Bank of Australia's macroeconometric model, and read the impulse responses.">
+<link rel="canonical" href="https://andrewlilley.github.io/martin/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1ece2,#16140f);
+--ink:light-dark(#1b1a17,#ece6da);
+--soft:light-dark(#5f5a50,#aaa294);
+--rule:light-dark(#d6cfc1,#36322a);
+--field:light-dark(#f9f6ef,#1f1c16);
+--acc:light-dark(#a6452b,#e08a6c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,18px)}
+.mono,label,button,input,select,th,td{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-top:28px}
+.top .name{font:400 26px/1 "Instrument Serif",Georgia,serif;text-decoration:none}
+h1{font:400 clamp(40px,6vw,60px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:clamp(28px,4vw,48px) 0 10px}
+.lede{max-width:66ch;margin:0 0 26px;color:var(--soft)}
+input,select,button{color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:3px;height:38px;padding:0 8px}
+button{cursor:pointer}
+button:hover,input:hover,select:hover{border-color:var(--soft)}
+label{display:block;color:var(--soft);margin-bottom:5px}
+.panel{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
+.row input{width:84px}
+#v{width:290px;max-width:100%}
+.pathhead{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;margin:20px 0 6px;color:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.path label{margin:0;font-size:12px}
+.path input{width:100%;text-align:center;padding:0 4px;margin-top:3px}
+.path input.set{border-color:var(--acc);font-weight:500}
+.path input.bad{outline:2px solid var(--acc)}
+.path input::placeholder{color:var(--soft);opacity:.75;font-size:11.5px}
+.path button{align-self:end}
+.say{margin:22px 0 4px;font-size:19px;line-height:1.45;max-width:72ch}
+.warn{margin:6px 0 0;color:var(--acc);font-size:15.5px;max-width:78ch}
+.hint{margin:0 0 14px;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 28px}
+.card{display:block;width:100%;height:auto;text-align:left;background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding:10px 0 0;color:inherit}
+.card:hover{border-color:var(--ink)}
+.card b,.card .u{display:block}
+.card b{font:500 17px/1.3 "Newsreader",Georgia,serif}
+.card .u{color:var(--soft);font-size:12px}
+.card .val{display:block;font-size:13px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+svg text{font:11px "IBM Plex Mono",ui-monospace,Menlo,monospace;fill:var(--soft)}
+.gl{stroke:var(--rule);stroke-width:1}.zero{stroke:var(--soft);stroke-width:1}
+.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.band{fill:var(--rule);opacity:.45}
+.xh{stroke:var(--ink);stroke-width:1}.dot{fill:var(--acc);stroke:var(--bg);stroke-width:2}
+dialog{width:min(940px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:18px clamp(14px,3vw,28px) 24px}
+.dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dtop h2{font:400 clamp(28px,4vw,38px)/1.05 "Instrument Serif",Georgia,serif;margin:0}
+.dtop div:last-child{display:flex;gap:6px;flex:none}
+.read{font-size:20px;margin:12px 0 10px;font-variant-numeric:tabular-nums;min-height:1.6em}
+.tbl{overflow:auto;max-height:300px;border-top:1px solid var(--ink);margin-top:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--rule)}
+th{position:sticky;top:0;background:var(--bg);font-weight:500;color:var(--soft);font-size:12px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover,tr.on{background:var(--field)}tr.on td{font-weight:500;color:var(--ink)}
+.notes{margin:56px 0 0;border-top:1px solid var(--rule);padding-top:20px;max-width:74ch}
+.notes h2{font:400 32px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.notes p{margin:0 0 .9em}
+footer{margin:40px 0 0;padding:20px 0 40px;border-top:1px solid var(--rule);color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="name" href="/">Andrew Lilley</a></div>
+<h1>MARTIN, interactive</h1>
+<p class="lede">Shock one variable in the Reserve Bank of Australia&rsquo;s macroeconometric model and see how the economy responds. The full model is solved in your browser each time you change an input.</p>
+
+<section class="panel" aria-label="Shock">
+ <div class="row">
+  <div><label for="v">Variable to shock</label><select id="v"></select></div>
+  <div><label for="size" id="sizel">Shock by</label><input id="size" autocomplete="off"></div>
+  <div><label for="dur">For (quarters)</label><input id="dur" type="number" min="1" max="20"></div>
+  <div><label for="H">Show</label><select id="H"><option value="12">12 quarters</option><option value="20">20 quarters</option><option value="40">40 quarters</option></select></div>
+  <div><label for="start">Shock starts</label><select id="start"><option value="2035">2035 Q1, long-run baseline</option><option value="2019">2019 Q1, historical baseline</option></select></div>
+ </div>
+ <div class="pathhead mono"><span id="pathl"></span><span>Blank = endogenous</span></div>
+ <div class="path" id="path"></div>
+</section>
+
+<p class="say" id="say" aria-live="polite"></p>
+<p class="warn" id="warn" role="status" hidden></p>
+<p class="hint">Difference from baseline. Shaded quarters are the ones you set. Click a chart for its numbers.</p>
+<div class="grid" id="grid"></div>
+<p style="margin-top:26px"><button id="csv">Download all responses (CSV)</button></p>
+
+<section class="notes">
+<h2>About the model</h2>
+<p>This is my R port of <a href="https://github.com/DavidAStephan/MARTIN">David Stephan&rsquo;s open-source recreation</a> of MARTIN, the model described in <a href="https://www.rba.gov.au/publications/rdp/2019/2019-07.html">RBA Research Discussion Paper 2019-07</a>. It has 154 equations, estimated on data to early 2021. It is not the RBA&rsquo;s own version and the results are not RBA estimates.</p>
+<p><b>What a shock does.</b> In each quarter you fill in, the variable is fixed at its baseline plus your number. In each blank quarter the model&rsquo;s own equation sets it. For the cash rate that equation is a Taylor-type rule, so the RBA responds to inflation and unemployment. Expectations are backward looking: nobody in the model anticipates your path.</p>
+<p><b>What is held fixed.</b> Public consumption, public investment and the neutral interest rate stay at baseline unless you shock them.</p>
+<p><b>Where it differs from the RBA.</b> The open-source version passes cash rate changes straight through to bond yields, so the exchange rate reacts much more than in the RBA&rsquo;s paper. A 100 basis point rise for four quarters lifts the real exchange rate by about 5%, against 1.4% in the paper, and the fall in GDP is larger too (about 1.0% at its deepest, against 0.8%).</p>
+<p><b>Start date.</b> The model is not linear, so the starting point matters a little. The 2019 baseline runs through COVID with the cash rate at its 0.1% floor, which stops the rule from cutting. The 2035 baseline is well clear of the floor.</p>
+</section>
+<footer class="mono">Views are my own.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg">
+ <div class="dtop"><div><h2 id="dt"></h2><span class="mono" id="du" style="color:var(--soft)"></span></div>
+ <div><button id="prev" aria-label="Previous variable">&larr;</button><button id="next" aria-label="Next variable">&rarr;</button><button id="close">Close</button></div></div>
+ <p class="read" id="read" aria-live="polite"></p>
+ <svg id="big" height="300"></svg>
+ <div class="tbl" tabindex="0" aria-label="Values by quarter"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+</div></dialog>
+
+<script src="model.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=makeEngine(MARTIN);
+// [variable, name in a sentence, unit, default size, default quarters]
+const SHOCKS=[
+ ["NCR","Cash rate","ppt",1,4],["RTWI","Real exchange rate (TWI)","pct",-10,4],
+ ["PH","Housing prices","pct",-10,4],["RC","Household consumption","pct",1,4],
+ ["ID","Dwelling investment","pct",10,4],["IBN","Non-mining business investment","pct",10,4],
+ ["GC","Public consumption","pct",1,4],["GI","Public investment","pct",10,4],
+ ["PW","Wages (WPI level)","pct",1,4],["PTM","Consumer prices (trimmed mean level)","pct",1,4],
+ ["PXRE","Resource export prices (A$)","pct",10,4],["WPOIL","World oil price (US$)","pct",50,4],
+ ["WY","US GDP (stands in for world GDP)","pct",1,4]];
+const OUT=[
+ ["PTM","Trimmed mean inflation","yoy"],["Y","GDP","pct"],["LUR","Unemployment rate","ppt"],
+ ["NCR","Cash rate","ppt"],["RTWI","Real exchange rate (TWI)","pct"],["PW","Wage growth (WPI)","yoy"],
+ ["P","Headline CPI inflation","yoy"],["PH","Housing prices","pct"],["RC","Household consumption","pct"],
+ ["ID","Dwelling investment","pct"],["IB","Business investment","pct"],["LE","Employment","pct"],
+ ["X","Exports","pct"],["M","Imports","pct"],["HDY","Real household income","pct"]];
+const UNIT={yoy:"Year-ended, percentage points",pct:"Level, % from baseline",ppt:"Percentage points"},SUF={yoy:"ppt",pct:"%",ppt:"ppt"};
+const st={v:"NCR",path:[1,1,1,1],H:20,start:2035,cells:8},MAXQ=20;
+let res=null,irfs=[],open=-1,pin=0;
+const spec=()=>SHOCKS.find(s=>s[0]===st.v);
+const sgn=(x,d=2)=>{const r=Math.abs(x)<.5*10**-d?0:x;return(r>0?"+":r<0?"\u2212":"")+Math.abs(r).toFixed(d)};
+const num=(x,d=2)=>(x<0?"\u2212":"")+Math.abs(x).toFixed(d);
+// "" or a word starting with "e" = endogenous (null); NaN = not a number
+const parse=s=>{s=s.trim().replace(/[\u2212\u2013]/g,"-").replace(/%$/,"");return s===""||/^e/i.test(s)?null:Number(s)};
+const trim=()=>{while(st.path.length&&st.path.at(-1)==null)st.path.pop()};
+
+SHOCKS.forEach(s=>$("v").add(new Option(s[1],s[0])));
+function fill(size,n){st.path=Array(n).fill(size);st.cells=Math.max(8,st.cells>8?st.cells:8,n)}
+function cells(){
+ const u=spec()[2]==="ppt"?"percentage points":"%";
+ $("pathl").textContent=`Or set each quarter, in ${u} from baseline`+(st.v==="RTWI"?" (positive = stronger A$)":"");
+ $("path").replaceChildren(...Array.from({length:st.cells},(_,i)=>{
+  const l=document.createElement("label"),c=document.createElement("input");
+  l.textContent="Q"+(i+1);c.placeholder="endogenous";c.autocomplete="off";
+  if(st.path[i]!=null){c.value=st.path[i];c.className="set"}
+  c.oninput=()=>{const x=parse(c.value),bad=x!==null&&!Number.isFinite(x);
+   c.className=bad?"bad":x==null?"":"set";c.setAttribute("aria-invalid",bad);
+   while(st.path.length<=i)st.path.push(null);
+   st.path[i]=bad?null:x;trim();quick();later()};
+  c.onpaste=e=>{const t=e.clipboardData.getData("text").replace(/[{}]/g,"").split(/[,;\s]+/).filter(Boolean);
+   if(t.length<2)return;e.preventDefault();
+   t.slice(0,MAXQ-i).forEach((s,k)=>{while(st.path.length<=i+k)st.path.push(null);const x=parse(s);st.path[i+k]=Number.isFinite(x)?x:null});
+   trim();st.cells=Math.max(st.cells,st.path.length);cells();quick();later()};
+  l.append(c);return l}));
+ if(st.cells<MAXQ){const b=document.createElement("button");b.textContent="+ 4 more";b.onclick=()=>{st.cells=Math.min(MAXQ,st.cells+4);cells()};$("path").append(b)}
+}
+// keep the "shock by x for n quarters" boxes in step with the path when it is a constant run
+function quick(){
+ const p=st.path,c=p.length&&p.every(x=>x!=null&&x===p[0]);
+ $("sizel").textContent="Shock by ("+(spec()[2]==="ppt"?"ppt":"%")+")";
+ if(document.activeElement!==$("size"))$("size").value=c?p[0]:"";
+ if(document.activeElement!==$("dur"))$("dur").value=c?p.length:"";
+ $("size").placeholder=$("dur").placeholder=c?"":"custom";
+}
+const fromQuick=()=>{const x=parse($("size").value),n=Math.round(+$("dur").value);
+ if(x==null||!Number.isFinite(x)||!(n>=1&&n<=MAXQ))return;fill(x,n);cells();later()};
+$("size").oninput=$("dur").oninput=fromQuick;
+$("v").onchange=()=>{st.v=$("v").value;fill(spec()[3],spec()[4]);cells();quick();later()};
+$("H").onchange=()=>{st.H=+$("H").value;later()};
+$("start").onchange=()=>{st.start=+$("start").value;later()};
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(solve,120)};
+
+function solve(){
+ const [v,name,unit]=spec(),w=$("warn");w.hidden=true;
+ const fail=m=>{w.textContent=m;w.hidden=false;$("grid").style.opacity=.35;$("say").textContent=""};
+ history.replaceState(null,"","#"+new URLSearchParams({v:st.v,path:st.path.map(x=>x??"e").join(","),h:st.H,start:st.start}));
+ if(unit==="pct"&&st.path.some(x=>x!=null&&x<=-100))return fail("A fall of 100% or more has no solution. Try a smaller shock.");
+ let r;try{r=E.run({v,unit,path:st.path,t0:E.qi(st.start,1),H:40})}catch(e){return fail("The model could not be solved for this shock.")}
+ if(!r.converged)return fail("The model does not solve for a shock this large. Try a smaller one.");
+ $("grid").style.opacity=1;res=r;irfs=OUT.map(o=>E.irf(r,o[0],o[2]).slice(0,st.H));
+ // cash rate rule at its 0.1% floor in a displayed, endogenous quarter
+ const af=t=>Array.isArray(MARTIN.af.NCR)?MARTIN.af.NCR[t]:0;let fl=0;
+ for(let i=0;i<st.H;i++){const t=r.t0+i;if(!r.hold.NCR?.[t]&&r.s.NCR[t]-af(t)<.1+1e-7)fl++}
+ if(fl){w.textContent=`The cash rate rule is at its 0.1% floor in ${fl} of the ${st.H} quarters shown, so policy cannot ease as much as the rule would like.`;w.hidden=false}
+ const j=k=>OUT.findIndex(o=>o[0]===k),s=[["GDP","Y"],["trimmed mean inflation","PTM"],["the unemployment rate","LUR"]].map(([n,k])=>{
+  const a=irfs[j(k)],q=peak(a),d=Math.abs(a[q])<.005;return d?`${n} barely moves`:`${n} ${q===a.length-1?"reaches":a[q]>0?"peaks at":"troughs at"} ${sgn(a[q])}${SUF[OUT[j(k)][2]]==="%"?"%":"ppt"} in Q${q+1}`});
+ $("say").textContent=st.path.some(x=>x!=null&&x!==0)?`Relative to baseline, ${s[0]}, ${s[1]} and ${s[2]}.`:"No shock set. Enter a number above.";
+ draw();
+}
+const peak=a=>a.reduce((m,x,i)=>Math.abs(x)>Math.abs(a[m])?i:m,0);
+
+function step(r){const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p}
+function chart(svg,a,big){
+ const W=svg.clientWidth||300,H=big?300:150,l=big?52:46,rr=8,t=8,b=big?38:22,n=a.length;
+ let lo=Math.min(0,...a),hi=Math.max(0,...a);
+ if(hi-lo<.04){const c=.04-(hi-lo);lo-=c/2;hi+=c/2}
+ const s=step((hi-lo)/(big?5:3));lo=Math.floor(lo/s+1e-9)*s;hi=Math.ceil(hi/s-1e-9)*s;
+ const X=i=>l+(W-l-rr)*(n>1?i/(n-1):0),Y=v=>t+(H-t-b)*(hi-v)/(hi-lo),d=Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+ let h="";const bw=(W-l-rr)/(n-1);
+ st.path.forEach((x,i)=>{if(x!=null&&i<n){const x0=Math.max(l,X(i)-bw/2),x1=Math.min(W-rr,X(i)+bw/2);h+=`<rect class="band" x="${x0}" y="${t}" width="${x1-x0}" height="${H-t-b}"/>`}});
+ for(let k=0;k<=Math.round((hi-lo)/s);k++){const v=lo+k*s,z=Math.abs(v)<s/1e3;h+=`<line class="${z?"zero":"gl"}" x1="${l}" x2="${W-rr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${num(z?0:v,d)}</text>`}
+ const e=n>20?8:big&&n<=20?2:4;
+ for(let q=0;q<n;q++)if(q===0||(q+1)%e===0)h+=`<text x="${X(q)}" y="${H-b+16}" text-anchor="middle">Q${q+1}</text>`;
+ if(big)h+=`<text x="${(l+W-rr)/2}" y="${H-3}" text-anchor="middle">Quarter (Q1 = shock starts)</text>`;
+ h+=`<path class="ln" d="M${a.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join("L")}"/><g class="cur"></g>`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);svg.innerHTML=h;
+ svg._at=e=>{const b=svg.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-l)/(W-l-rr)*(n-1))))};
+ svg._cur=q=>{svg.lastChild.innerHTML=q==null?"":`<line class="xh" x1="${X(q)}" x2="${X(q)}" y1="${t}" y2="${H-b}"/><circle class="dot" cx="${X(q)}" cy="${Y(a[q])}" r="5"/>`};
+}
+// one card per output; hovering any chart moves the marker on all of them
+const cards=OUT.map((o,i)=>{
+ const c=document.createElement("button");c.className="card";
+ c.innerHTML=`<b></b><span class="u"></span><span class="val"></span><svg height="150" aria-hidden="true"></svg>`;
+ c.children[0].textContent=o[1];c.children[1].textContent=UNIT[o[2]];
+ const s=c.children[3];
+ s.onpointermove=e=>hover(s._at(e));s.onpointerleave=()=>hover(null);
+ c.onclick=e=>show(i,e.detail&&s.contains(e.target)?s._at(e):peak(irfs[i]));
+ $("grid").append(c);return{c,s,val:c.children[2]}});
+function hover(q){cards.forEach((k,i)=>{const a=irfs[i];if(!a)return;k.s._cur(q);const p=q??peak(a);
+ k.val.textContent=`${q==null?"Peak":"Q"+(p+1)} ${sgn(a[p])}${SUF[OUT[i][2]]==="%"?"%":" ppt"}${q==null?" in Q"+(p+1):""}`})}
+function draw(){cards.forEach((k,i)=>chart(k.s,irfs[i],false));hover(null);if($("dlg").open)detail()}
+
+// detail view: large chart, readout and table for one output
+function lev(o,S,q){const t=res.t0+q,x=S[o[0]];return o[2]==="ppt"?x[t]:(x[t]/x[t-4]-1)*100}
+function show(i,q){open=i;pin=q;if(!$("dlg").open)$("dlg").showModal();detail()}
+function detail(){
+ const o=OUT[open],a=irfs[open];pin=Math.min(pin,a.length-1);
+ $("dt").textContent=o[1];$("du").textContent=o[2]==="pct"?UNIT.pct:UNIT[o[2]]+" from baseline";
+ const g=o[2]==="pct"?"Year-ended growth":o[2]==="yoy"?"Year-ended rate":"Level";
+ $("th").replaceChildren(...["Quarter",`Difference (${SUF[o[2]]})`,`${g}, baseline (%)`,`${g}, with shock (%)`].map(x=>{const h=document.createElement("th");h.scope="col";h.textContent=x;return h}));
+ $("tb").replaceChildren(...a.map((x,q)=>{const r=document.createElement("tr");
+  [`Q${q+1}`,sgn(x,3),num(lev(o,res.b,q)),num(lev(o,res.s,q))].forEach(y=>r.insertCell().textContent=y);
+  r.onclick=()=>{pin=q;mark(q)};return r}));
+ chart($("big"),a,true);mark(pin,true);
+}
+function mark(q,scroll){
+ const o=OUT[open],a=irfs[open];$("big")._cur(q);
+ $("read").textContent=`Q${q+1}: ${sgn(a[q],3)}${SUF[o[2]]==="%"?"%":" ppt"}`;
+ [...$("tb").rows].forEach((r,i)=>r.classList.toggle("on",i===q));
+ if(scroll){const b=$("tb").parentElement.parentElement,r=$("tb").rows[q];b.scrollTop=r.offsetTop-b.clientHeight/2}
+}
+$("big").onpointermove=e=>mark($("big")._at(e));$("big").onpointerleave=()=>mark(pin);
+$("big").onclick=e=>{pin=$("big")._at(e);mark(pin,true)};
+$("close").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+$("prev").onclick=()=>show((open+OUT.length-1)%OUT.length,pin);
+$("next").onclick=()=>show((open+1)%OUT.length,pin);
+$("dlg").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pin=Math.max(0,Math.min(st.H-1,pin+d));mark(pin,true)}};
+$("csv").onclick=()=>{if(!res)return;
+ const L=[["quarter","shock_"+st.v,...OUT.map(o=>o[0]+"_"+{yoy:"yearended_ppt",pct:"pct",ppt:"ppt"}[o[2]])]];
+ for(let q=0;q<st.H;q++)L.push([q+1,st.path[q]??"endogenous",...irfs.map(a=>a[q].toFixed(6))]);
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([L.map(r=>r.join(",")).join("\n")+"\n"],{type:"text/csv"}));
+ a.href=u;a.download=`martin_${st.v}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)};
+let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw&&res){rw=innerWidth;draw()}});
+
+const h=new URLSearchParams(location.hash.slice(1));
+if(SHOCKS.some(s=>s[0]===h.get("v"))){st.v=h.get("v");fill(spec()[3],spec()[4]);
+ if(h.has("path")){st.path=h.get("path").split(",").slice(0,MAXQ).map(s=>{const x=parse(s);return Number.isFinite(x)?x:null});trim()}
+ if([12,20,40].includes(+h.get("h")))st.H=+h.get("h");
+ if(h.get("start")==="2019")st.start=2019;
+ st.cells=Math.max(8,st.path.length)}
+$("v").value=st.v;$("H").value=st.H;$("start").value=st.start;
+cells();quick();solve();
+}
+</script>
+</body>
+</html>
